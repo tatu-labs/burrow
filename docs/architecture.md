@@ -9,7 +9,7 @@ These drawings use the [C4 model](https://c4model.com): each level zooms in on t
   <img alt="A developer uses Burrow in a browser. Burrow downloads a model from public hosts. A planned AI agent will search Burrow through MCP." src="diagrams/c4-1-context-light.svg">
 </picture>
 
-Burrow has no server and no database. Experiment 03 downloads an embedding model after the visitor clicks, and runs it in the browser. The library comes from jsDelivr and the model from Hugging Face.
+Burrow has no server and no database. The Meaning step downloads an embedding model after the visitor clicks, and runs it in the browser. The library comes from jsDelivr and the model from Hugging Face.
 
 ## Level 2: what runs
 

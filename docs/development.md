@@ -18,7 +18,7 @@ Requires Node 26 or later. Run `npm ci` first.
 ```text
 src/core/     engine code
 tests/unit/   engine tests
-playground/   the experiment pages
+playground/   the website: home page and the five steps
 benchmarks/   the benchmark and its raw results
 docs/         experiments, development, requirements, architecture, benchmark method, background, LLM plan and images
 ```

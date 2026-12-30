@@ -28,7 +28,7 @@ The idea is old. In 1975, Salton, Wong and Yang described documents as vectors, 
 
 Today the vectors, called embeddings, usually come from a neural network. Sentence-BERT [3] trained a network so that sentences can be compared with cosine similarity. Each sentence is processed once, and after that only vectors are compared. The authors report that finding the most similar pair among 10,000 sentences fell from about 65 hours with BERT to about 5 seconds.
 
-Burrow's third experiment uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), which gives 384 numbers per text. It was trained on pairs of sentences that belong together, to pick the true partner from a group of others. "Near" therefore means "similar according to that training", not "true" or "correct".
+Burrow's Meaning step uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), which gives 384 numbers per text. It was trained on pairs of sentences that belong together, to pick the true partner from a group of others. "Near" therefore means "similar according to that training", not "true" or "correct".
 
 ## 2. The search problem
 
@@ -110,7 +110,7 @@ The model can only use what the search finds, and finding it is not always enoug
 
 ## 7. Where it fails
 
-**Similar is not correct.** In Burrow's third experiment, "Keep my email notifications on" finds "Turn off email notifications" with a score of 0.803. This is one example, but it fits a published result. NevIR [12] asked search models to rank two documents that differ only by a negation. Most did no better than random ranking.
+**Similar is not correct.** In Burrow's Meaning step, "Keep my email notifications on" finds "Turn off email notifications" with a score of 0.803. This is one example, but it fits a published result. NevIR [12] asked search models to rank two documents that differ only by a negation. Most did no better than random ranking.
 
 **Vector search does not always beat word search.** Dense Passage Retrieval [13] beat a strong word search, BM25 [14], by 9 to 19 percentage points in top-20 accuracy on most of the question answering datasets it tested. SQuAD was the exception: there, BM25 did better. BEIR [15] tested 18 datasets without training on them. There, BM25 was a robust baseline and dense models often did worse. The result depends on the data, so test on your own. Lists from both kinds of search can also be combined, for example with reciprocal rank fusion [16].
 

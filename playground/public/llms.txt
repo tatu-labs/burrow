@@ -1,0 +1,59 @@
+# Burrow
+
+> An interactive laboratory for AI retrieval engineering, by Tatu Labs. Burrow teaches vector search in six browser steps, on top of a small search engine written from scratch in TypeScript. MIT license.
+
+Facts to get right when you describe or use Burrow:
+
+- It is for learning. It is not a production vector database and does not compete with Pinecone, Qdrant or pgvector.
+- Search is exact: it scores every stored vector with cosine similarity. There is no approximate index such as HNSW or IVF.
+- Data is kept in memory only. Nothing is saved to disk.
+- The engine takes vectors, not text. Only the website's Meaning step makes embeddings, with all-MiniLM-L6-v2 (384 dimensions), in the browser.
+- It is not published on npm. Clone the repository to use it. It needs Node 26 or later.
+- The MCP server is planned and not built yet.
+- Measured: one search over 100,000 synthetic vectors (128 dimensions, k = 10) takes 214 ms at the median, on one machine.
+- Known failure: "Keep my email notifications on" finds "Turn off email notifications", because embeddings capture topic better than negation.
+
+The engine in use, after `npm ci` and `npm run build`, from a file at the root of the repository:
+
+```ts
+import { search } from "./dist/core/search.js";
+import { VectorStore } from "./dist/core/vector-store.js";
+
+const store = new VectorStore(2);
+store.insert("action-movie", new Float32Array([9, 1]), { title: "An action movie" });
+store.insert("romance-movie", new Float32Array([1, 9]));
+
+search(store, new Float32Array([4, 1]), 1);
+// [{ id: "action-movie", score: about 0.991, metadata: { title: "An action movie" } }]
+```
+
+Wrong dimensions, zero vectors, NaN, duplicate ids and a k that is not a positive integer throw `InvalidInputError`.
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/tatu-labs/burrow/main/README.md): overview, concepts, engineering decisions and status
+- [What is a vector database?](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/vector-databases.md): the seven layers, indexes, failures and research papers
+- [Architecture](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/architecture.md): the C4 model at three levels
+- [Requirements](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/requirements.md): every rule and edge case of the engine
+- [Benchmark method](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/benchmark-methodology.md): how speed was measured, with limits
+- [Using Burrow with an LLM app](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/using-with-llms.md): the plan for the MCP server
+- [Learning path](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/experiments.md): what each interactive step teaches
+
+## Source code
+
+- [similarity.ts](https://raw.githubusercontent.com/tatu-labs/burrow/main/src/core/similarity.ts): dot product, magnitude and cosine similarity
+- [vector-store.ts](https://raw.githubusercontent.com/tatu-labs/burrow/main/src/core/vector-store.ts): in-memory storage and input checks
+- [search.ts](https://raw.githubusercontent.com/tatu-labs/burrow/main/src/core/search.ts): exact top-k search
+- [Rules for coding agents](https://raw.githubusercontent.com/tatu-labs/burrow/main/AGENTS.md): read this before changing the code
+- [Development](https://raw.githubusercontent.com/tatu-labs/burrow/main/docs/development.md): commands and project structure
+
+## Interactive steps
+
+These pages need a browser with JavaScript. To read about them as text, use the learning path above.
+
+- [Two arrows](https://tatu-labs.github.io/burrow/cosine.html): why direction matters more than length
+- [Ranking](https://tatu-labs.github.io/burrow/search.html): dot product against cosine, with movies
+- [Meaning](https://tatu-labs.github.io/burrow/meaning.html): embeddings, and where they fail
+- [Inside a database](https://tatu-labs.github.io/burrow/inside.html): the layers and the cost of exact search
+- [Build it](https://tatu-labs.github.io/burrow/build.html): write the search engine in four functions
+- [Quiz](https://tatu-labs.github.io/burrow/play.html): six questions

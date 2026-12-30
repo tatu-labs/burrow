@@ -22,7 +22,7 @@ This page starts simple on purpose, so anyone can jump in. Each section digs one
 | | |
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/play-dark.svg"><img src="docs/images/icons/play-light.svg" alt=""></picture> **Learn by doing:** drag, search, write code and test yourself. It matches sentences with no words in common, and it has a weak spot. | [Start](https://tatu-labs.github.io/burrow/) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 116 automated tests. | [See the code](src/core) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 119 automated tests. | [See the code](src/core) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/chart-dark.svg"><img src="docs/images/icons/chart-light.svg" alt=""></picture> **Check the numbers:** a search over 100,000 synthetic vectors takes 214 ms, with the method and limits published. | [See the benchmark](docs/benchmark-methodology.md) |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/see-dark.svg"><img src="docs/images/icons/see-light.svg" alt=""></picture>See it work
@@ -97,6 +97,7 @@ The deepest layer, with the research:
 1. [The learning path](docs/experiments.md), with screenshots
 2. [What is a vector database?](docs/vector-databases.md), with the research papers
 3. [Using Burrow with LLM apps](docs/using-with-llms.md), the plan for the MCP server
+4. [llms.txt](playground/public/llms.txt), a short guide to Burrow for AI tools
 
 ## Tatu Labs
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inside a vector database: the seven layers · Burrow</title>
+    <meta name="description" content="Open the seven layers of a vector database, follow one search through them, and see what exact search costs and what an index gives up." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/inside.html" />
+    <meta property="og:title" content="Inside a vector database: the seven layers · Burrow" />
+    <meta property="og:description" content="Open the seven layers of a vector database, follow one search through them, and see what exact search costs and what an index gives up." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/inside.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html"><span>Meaning</span></a></li>
+          <li><a href="./inside.html" aria-current="page"><span>Inside a database</span></a></li>
+          <li><a href="./play.html"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
+    <main>
+      <header>
+        <h1>Inside a database</h1>
+        <p>The search you just used is the center of a vector database. A complete one has seven layers. Choose a layer, or follow a search from the top down and back.</p>
+      </header>
+
+      <section class="inside" aria-label="The seven layers">
+        <svg id="stack" viewBox="0 0 300 470" aria-hidden="true"></svg>
+        <div>
+          <ol id="layers"></ol>
+          <div class="buttons">
+            <button type="button" id="follow">Follow a search</button>
+          </div>
+          <p id="trace" role="status"></p>
+        </div>
+      </section>
+
+      <section id="cost" aria-labelledby="cost-title">
+        <h2 id="cost-title">Why databases add an index</h2>
+        <p>Burrow compares the question with every vector. This is called exact search, or exact k-NN. It never misses a match, but the work grows with n × d: the number of vectors times the numbers in each one.</p>
+        <table class="bars">
+          <caption class="note">Median time of one search in Burrow. Random vectors, d = 128, K = 10, five runs on one computer.</caption>
+          <thead><tr><th scope="col">Vectors (n)</th><th scope="col">Time</th><td></td></tr></thead>
+          <tbody>
+            <tr><th scope="row">1,000</th><td>1.70 ms</td><td><span style="--size: 0.8%"></span></td></tr>
+            <tr><th scope="row">10,000</th><td>19.6 ms</td><td><span style="--size: 9.2%"></span></td></tr>
+            <tr><th scope="row">100,000</th><td>214 ms</td><td><span style="--size: 100%"></span></td></tr>
+          </tbody>
+        </table>
+        <p>An index skips most vectors. This is approximate nearest neighbor (ANN) search: faster, but it can miss true matches. <strong>Recall@k</strong> measures how many it still finds. If it finds 9 of the true top 10, recall@10 is 0.9.</p>
+        <dl class="terms-list">
+          <div><dt>HNSW</dt><dd>Links near vectors in a graph, then walks from one to the next toward the question.</dd></div>
+          <div><dt>IVF</dt><dd>Splits the vectors into groups and searches only the closest groups.</dd></div>
+          <div><dt>PQ</dt><dd>Stores a short code for each vector, to save memory. It is often used with IVF.</dd></div>
+        </dl>
+        <p><a href="https://github.com/tatu-labs/burrow/blob/main/docs/benchmark-methodology.md">How this was measured</a></p>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">How Burrow is built</h2>
+        <p>The engine knows nothing about web pages, models or files, so every program uses the same tested search. The examples on this site run on it.</p>
+        <div class="drawing" tabindex="0" role="region" aria-label="Architecture drawing">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" id="drawing-dark" />
+            <img id="drawing" alt="Burrow contains a playground, a benchmark that writes JSON result files, and a planned MCP server. Each program has the engine inside." />
+          </picture>
+        </div>
+        <table class="files">
+          <thead><tr><th scope="col">File</th><th scope="col">Job</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://github.com/tatu-labs/burrow/blob/main/src/core/similarity.ts">similarity.ts</a></th><td>Dot product, length and cosine</td></tr>
+            <tr><th scope="row"><a href="https://github.com/tatu-labs/burrow/blob/main/src/core/vector-store.ts">vector-store.ts</a></th><td>Keeps vectors in memory, by id, and rejects bad input</td></tr>
+            <tr><th scope="row"><a href="https://github.com/tatu-labs/burrow/blob/main/src/core/search.ts">search.ts</a></th><td>Scores every vector, sorts, and returns the best K</td></tr>
+          </tbody>
+        </table>
+        <p><a href="https://github.com/tatu-labs/burrow/blob/main/docs/architecture.md">All three C4 levels</a>, or <a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">the research behind vector databases</a></p>
+      </section>
+
+      <section class="example" aria-labelledby="example-title">
+        <h2 id="example-title">In the real world</h2>
+        <p>AI assistants use this too. The app searches for passages that fit your question, and the language model reads them before it answers. This is called <a href="https://arxiv.org/abs/2005.11401">retrieval-augmented generation (RAG)</a>.</p>
+      </section>
+
+      <a class="next" href="./play.html"><span>Next: test yourself</span><small>Six questions about what you saw.</small></a>
+    </main>
+    <script type="module" src="./inside.ts"></script>
+  </body>
+</html>

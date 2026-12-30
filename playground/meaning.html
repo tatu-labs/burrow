@@ -3,63 +3,82 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Search by meaning · Burrow Playground</title>
+    <title>Semantic search in your browser · Burrow</title>
+    <meta name="description" content="Search sentences by meaning, right in your browser. See embeddings rank them, compare with keyword search, and find where it fails." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/meaning.html" />
+    <meta property="og:title" content="Semantic search in your browser · Burrow" />
+    <meta property="og:description" content="Search sentences by meaning, right in your browser. See embeddings rank them, compare with keyword search, and find where it fails." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/meaning.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html" aria-current="page"><span>Meaning</span></a></li>
+          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./play.html"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
     <main>
       <header>
-        <p class="site"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow Playground</p>
-        <nav aria-label="Experiments">
-          <a href="./play.html">Play</a>
-          <a href="./index.html">01 Cosine similarity</a>
-          <a href="./search.html">02 Search</a>
-          <a href="./meaning.html" aria-current="page">03 Search by meaning</a>
-        </nav>
-        <h1>Experiment 03: Search by meaning</h1>
-        <p>An AI model turns each sentence into 384 numbers. The same engine then finds the sentences closest to your question, even when they share no words.</p>
+        <h1>Meaning</h1>
+        <p>A model turns each sentence into an arrow with 384 numbers, called an embedding. The engine then does what it did with the movies: it finds the closest arrows.</p>
       </header>
 
-      <div class="lab meaning">
-        <form id="form" aria-label="Search">
-          <div class="field">
-            <label for="query">Question</label>
-            <input type="text" id="query" maxlength="300" readonly />
-          </div>
-          <div class="buttons" id="examples" role="group" aria-label="Example questions"></div>
+      <form id="form" class="ask" aria-label="Search">
+        <label for="query">Ask the help center</label>
+        <div class="ask-row">
+          <input type="text" id="query" maxlength="300" readonly />
           <button type="submit" id="submit" hidden>Search</button>
-          <p id="status" class="note" role="status"></p>
-          <div class="field" id="sentences-field">
-            <label for="sentences">Sentences to search, one per line</label>
-            <textarea id="sentences" rows="10" maxlength="5000" readonly></textarea>
+        </div>
+        <div class="buttons" id="examples" role="group" aria-label="Example questions"></div>
+        <p id="status" class="note" role="status"></p>
+      </form>
+
+      <div class="found">
+        <figure>
+          <svg id="map" class="map" role="img"></svg>
+          <figcaption class="note">Closer to the center means a higher cosine similarity. Only the distance has a meaning. The side a dot is on does not.</figcaption>
+        </figure>
+
+        <section id="results" aria-label="Results">
+          <div class="best" id="best">
+            <p class="verdict" id="verdict"></p>
+            <p class="best-text" id="best-text"></p>
+            <p id="reading"></p>
           </div>
-          <div class="card" id="own">
-            <h2>Use your own sentences</h2>
+          <ol id="by-meaning" class="ranked"></ol>
+          <p class="by-words"><strong>Keyword search</strong> <span id="by-words"></span></p>
+        </section>
+      </div>
+
+      <section class="own" id="own" aria-labelledby="own-title">
+        <div>
+          <h2 id="own-title">Use your own sentences</h2>
+          <div id="download">
             <p>This downloads about 30 MB the first time: the library from jsDelivr and the AI model from Hugging Face. The model then runs in your browser, so what you type stays on this computer. It works best in English.</p>
             <button type="button" id="load">Download the AI model</button>
             <progress id="progress" max="1" hidden aria-label="Model download"></progress>
             <p id="download-status" class="note" role="status"></p>
           </div>
-        </form>
+          <p id="ready" hidden>The model is ready. Change the list, type a question at the top and press Search.</p>
+        </div>
+        <div class="field">
+          <label for="sentences">Sentences to search, one per line</label>
+          <textarea id="sentences" rows="10" maxlength="5000" readonly></textarea>
+        </div>
+      </section>
 
-        <section id="results" aria-label="Results">
-          <div class="rankings stacked">
-            <div class="card">
-              <h2>By meaning <small>cosine similarity of the numbers, five best</small></h2>
-              <ol id="by-meaning"></ol>
-            </div>
-            <div class="card">
-              <h2>By words <small>how many words of the question appear, for comparison</small></h2>
-              <ol id="by-words"></ol>
-              <p id="no-words" hidden>No sentence shares a word with this question.</p>
-            </div>
-          </div>
-          <p id="reading"></p>
-        </section>
-      </div>
-
-      <section class="lesson takeaways" aria-labelledby="takeaways-title">
+      <section class="takeaways" aria-labelledby="takeaways-title">
         <h2 id="takeaways-title">Takeaways</h2>
         <ul>
           <li>Search by meaning can find the right sentence when no words match.</li>
@@ -69,7 +88,12 @@
         </ul>
       </section>
 
-      <p class="next">Next: <a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">Go deep: what is a vector database?</a></p>
+      <section class="example" aria-labelledby="example-title">
+        <h2 id="example-title">In the real world</h2>
+        <p>Facebook added <a href="https://arxiv.org/abs/2006.11632">search by embeddings</a> to its existing search and used both together. It did not replace matching words.</p>
+      </section>
+
+      <a class="next" href="./inside.html"><span>Next: open the database</span><small>What a real system adds around this search.</small></a>
 
       <footer class="note">The example sentences are invented. Their numbers are real: they were made once with the model all-MiniLM-L6-v2 and saved with the page. Very common words, such as "the" and "my", are ignored when counting shared words.</footer>
     </main>

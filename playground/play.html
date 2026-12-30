@@ -3,50 +3,58 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Guess what an AI search finds, in three short rounds." />
-    <title>Play · Burrow Playground</title>
+    <title>Vector search quiz · Burrow</title>
+    <meta name="description" content="Test what you know about vector search in six questions. The real engine decides three of the answers." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/play.html" />
+    <meta property="og:title" content="Vector search quiz · Burrow" />
+    <meta property="og:description" content="Test what you know about vector search in six questions. The real engine decides three of the answers." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/play.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html"><span>Meaning</span></a></li>
+          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./play.html" aria-current="page"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
     <main>
       <header>
-        <p class="site"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow Playground</p>
-        <nav aria-label="Experiments">
-          <a href="./play.html" aria-current="page">Play</a>
-          <a href="./index.html">01 Cosine similarity</a>
-          <a href="./search.html">02 Search</a>
-          <a href="./meaning.html">03 Search by meaning</a>
-        </nav>
-        <h1>Can you guess what the search finds?</h1>
-        <p>This search looks for meaning, not for matching words. Pick the sentence that you think it finds.</p>
+        <h1>Quiz</h1>
+        <p>Six questions about what you saw. For three of them, you guess what the search finds and the real engine gives the answer.</p>
       </header>
 
-      <section class="lesson game" id="game" aria-labelledby="asked">
+      <section class="game" id="game" aria-labelledby="asked">
         <p class="note" id="count"></p>
-        <h2 id="asked">Someone types: <q id="question"></q></h2>
-        <div id="choices" role="group" aria-label="What does the search find?"></div>
+        <progress id="done" aria-hidden="true"></progress>
+        <h2 id="asked"></h2>
+        <div id="choices" role="group" aria-labelledby="asked"></div>
         <div id="answer" hidden>
           <h3 id="verdict" tabindex="-1"></h3>
           <p id="why"></p>
           <ol id="scores"></ol>
-          <p class="note">A higher score means a closer meaning, according to the model.</p>
-          <button type="button" id="continue">Next round</button>
+          <p class="note" id="scale">A higher score means a closer meaning, according to the model.</p>
+          <button type="button" id="continue">Next question</button>
         </div>
       </section>
 
-      <section class="lesson game" id="end" aria-labelledby="end-title" hidden>
-        <h2 id="end-title" tabindex="-1">You found its weak spot</h2>
-        <p>It matches the topic, but can miss the word "off".</p>
-        <ol class="path">
-          <li><strong>Play</strong> (done): you saw what a search by meaning finds.</li>
-          <li><a href="./index.html">See why it works</a>: how two arrows can be "close".</li>
-          <li><a href="./search.html">Change the ranking yourself</a>: how your taste in movies moves the results.</li>
-          <li><a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">Go deep</a>: what a vector database is, with the research papers.</li>
-        </ol>
+      <section class="game" id="end" aria-labelledby="end-title" hidden>
+        <h2 id="end-title" tabindex="-1"></h2>
+        <p id="end-text"></p>
+        <ul id="review"></ul>
         <div class="buttons">
-          <a class="button" href="./meaning.html#own">Try your own sentences</a>
-          <button type="button" id="again">Play again</button>
+          <a class="button primary" href="./meaning.html#own">Search your own sentences</a>
+          <button type="button" id="again">Try again</button>
         </div>
       </section>
 

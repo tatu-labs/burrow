@@ -1,6 +1,8 @@
 import { $ } from "./dom.js";
 import { loadModel, type Embed } from "./embed.js";
 import { rankByKeywords, sharedWords } from "./keywords.js";
+import { drawMap } from "./map.js";
+import { MAX_DOTS } from "./place.js";
 import { parseSentences, rankByMeaning } from "./ranking.js";
 import savedVectors from "./sample-vectors.json" with { type: "json" };
 import { sampleQueries, sampleSentences, sampleTexts } from "./samples.js";
@@ -24,42 +26,55 @@ let embed: Embed | null = null;
 
 // ---------- Showing results ----------
 
-function resultItem(sentence: string, detail: string, score?: number): HTMLLIElement {
+function resultItem(sentence: string, score: number, best: boolean): HTMLLIElement {
   const item = document.createElement("li");
-  if (score !== undefined) {
-    const value = document.createElement("strong");
-    value.textContent = score.toFixed(3);
-    item.append(value);
-  }
+  item.classList.toggle("best-row", best);
   const title = document.createElement("span");
   title.textContent = sentence;
-  const small = document.createElement("small");
-  small.textContent = detail;
-  item.append(title, small);
+  const value = document.createElement("strong");
+  value.textContent = score.toFixed(3);
+  item.append(title, value);
   return item;
 }
-
-const describe = (words: string[]) =>
-  words.length > 0 ? `Shared words: ${words.join(", ")}` : "No shared words";
 
 function show(query: string, sentences: string[]): void {
   const queryVector = vectors.get(query)!;
   const sentenceVectors = sentences.map((sentence) => vectors.get(sentence)!);
-  $("#by-meaning").replaceChildren(
-    ...rankByMeaning(queryVector, sentenceVectors, RESULTS).map(({ index, score }) =>
-      resultItem(sentences[index]!, describe(sharedWords(query, sentences[index]!)), score),
-    ),
-  );
-  const byWords = rankByKeywords(query, sentences).slice(0, RESULTS);
-  $("#by-words").replaceChildren(
-    ...byWords.map(({ index, words }) => resultItem(sentences[index]!, describe(words))),
-  );
-  $("#no-words").toggleAttribute("hidden", byWords.length > 0);
+  const ranking = rankByMeaning(queryVector, sentenceVectors, MAX_DOTS);
+  const best = sentences[ranking[0]!.index]!;
 
   // The notes describe the example sentences, so they are only true for those.
   const unchanged = sentences.join("\n") === sampleSentences.join("\n");
-  const example = unchanged && sampleQueries.find(({ text }) => text === query);
-  $("#reading").textContent = example ? example.note : "";
+  const example = unchanged ? sampleQueries.find(({ text }) => text === query) : undefined;
+  $<HTMLElement>("#best").dataset["result"] = example?.result ?? "unknown";
+  $("#verdict").textContent = { right: "Right match", wrong: "Wrong match", unknown: "Closest match" }[
+    example?.result ?? "unknown"
+  ];
+  $("#best-text").textContent = best;
+  $("#reading").textContent = example?.note ?? "";
+
+  drawMap(
+    $<SVGSVGElement>("#map"),
+    ranking,
+    sentences.length,
+    `Sentences around the question "${query}". The closest is "${best}". The list has the scores.`,
+  );
+  for (const button of document.querySelectorAll("#examples button")) {
+    button.setAttribute("aria-pressed", String(button.textContent === query));
+  }
+  $("#by-meaning").replaceChildren(
+    ...ranking
+      .slice(0, RESULTS)
+      .map(({ index, score }, rank) => resultItem(sentences[index]!, score, rank === 0)),
+  );
+
+  const words = sharedWords(query, best);
+  const byWords = rankByKeywords(query, sentences)[0];
+  $("#by-words").textContent = !byWords
+    ? "finds nothing, because no sentence shares a word with the question."
+    : byWords.index === ranking[0]!.index
+      ? `finds the same sentence, through: ${words.join(", ")}.`
+      : `finds "${sentences[byWords.index]!}", through: ${byWords.words.join(", ")}.`;
 }
 
 // ---------- Searching ----------
@@ -112,7 +127,8 @@ async function downloadModel(): Promise<void> {
           ? `Downloading the model: ${megabytes(loaded)} of ${megabytes(total)} MB`
           : "Starting the model…";
     });
-    $("#own").toggleAttribute("hidden", true);
+    $("#download").toggleAttribute("hidden", true);
+    $("#ready").toggleAttribute("hidden", false);
     submit.hidden = false;
     queryInput.readOnly = false;
     sentencesInput.readOnly = false;

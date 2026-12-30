@@ -3,22 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Search · Burrow Playground</title>
+    <title>How vector search ranks results · Burrow</title>
+    <meta name="description" content="Set your taste in movies and see how vector search ranks them, with cosine similarity next to the dot product." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/search.html" />
+    <meta property="og:title" content="How vector search ranks results · Burrow" />
+    <meta property="og:description" content="Set your taste in movies and see how vector search ranks them, with cosine similarity next to the dot product." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/search.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html" aria-current="page"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html"><span>Meaning</span></a></li>
+          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./play.html"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
     <main>
       <header>
-        <p class="site"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow Playground</p>
-        <nav aria-label="Experiments">
-          <a href="./play.html">Play</a>
-          <a href="./index.html">01 Cosine similarity</a>
-          <a href="./search.html" aria-current="page">02 Search</a>
-          <a href="./meaning.html">03 Search by meaning</a>
-        </nav>
-        <h1>Experiment 02: Search</h1>
-        <p>Set your taste in movies. The engine finds the movies whose arrows point most nearly the same way.</p>
+        <h1>Ranking</h1>
+        <p>Now one arrow is your taste in movies. The engine compares it with every movie and keeps the closest ones.</p>
       </header>
 
       <div class="lab">
@@ -80,7 +93,12 @@
         </ul>
       </section>
 
-      <p class="next">Next: <a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">Go deep: what is a vector database?</a></p>
+      <section class="example" aria-labelledby="example-title">
+        <h2 id="example-title">In the real world</h2>
+        <p>Your taste and the movies share one space, and near means a good suggestion. Pinterest describes this idea in <a href="https://arxiv.org/abs/2007.03634">PinnerSage</a>: it keeps several vectors for each person, because people like more than one kind of thing.</p>
+      </section>
+
+      <a class="next" href="./meaning.html"><span>Next: search real sentences</span><small>From 2 numbers per item to 384.</small></a>
 
       <footer class="note">The movies and their numbers are invented. They are not embeddings of real text, which have hundreds of dimensions or more.</footer>
     </main>

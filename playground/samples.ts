@@ -13,22 +13,31 @@ export const sampleSentences: readonly string[] = [
 ];
 
 /** Picked after trying about 15 queries with the real model. The last one goes wrong on purpose. */
-export const sampleQueries: readonly { text: string; note: string }[] = [
+export const sampleQueries: readonly {
+  text: string;
+  /** Whether the best match is what the question asks for. A person decided this. */
+  result: "right" | "wrong";
+  note: string;
+}[] = [
   {
     text: "I can't log in",
-    note: "The best match shares no words with the question, so keyword search finds nothing.",
+    result: "right",
+    note: "It shares no words with the question, but it is about the same problem.",
   },
   {
     text: "I want a refund",
-    note: 'The best match never says "refund".',
+    result: "right",
+    note: 'It never says "refund".',
   },
   {
     text: "Can I speak with a human?",
+    result: "right",
     note: "The right answer is first, but its score is only about 0.30. Compare scores with each other, not with a pass mark.",
   },
   {
     text: "Keep my email notifications on",
-    note: "This one goes wrong. The best match does the opposite of what was asked, with the highest score of these four examples. The topic is the same, and the model barely notices on or off.",
+    result: "wrong",
+    note: "It does the opposite of what was asked, with the highest score of these four examples. The topic is the same, and the model barely notices on or off.",
   },
 ];
 

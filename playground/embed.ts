@@ -3,7 +3,7 @@
 
 // Exact versions, so the same text keeps giving the same vectors. The library
 // is loaded from a public host instead of being installed, because its packages
-// take about 470 MB and most of that is for servers.
+// take about 500 MB and most of that is for servers.
 const LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0/dist/transformers.min.js";
 const MODEL = "Xenova/all-MiniLM-L6-v2";
 const MODEL_REVISION = "751bff37182d3f1213fa05d7196b954e230abad9";

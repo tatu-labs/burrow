@@ -55,7 +55,7 @@ The examples work without a download, because their vectors are saved in the rep
 - The model runs in your browser. What you type is not sent anywhere.
 - The model works best in English.
 
-The library is not an npm dependency, because installing it would add about 470 MB, most of it for servers. The versions are fixed in [`playground/embed.ts`](playground/embed.ts).
+The library is not an npm dependency, because installing it would add about 500 MB, most of it for servers. The versions are fixed in [`playground/embed.ts`](playground/embed.ts).
 
 ## Benchmark
 

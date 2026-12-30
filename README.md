@@ -2,35 +2,38 @@
 
 **An interactive laboratory for AI retrieval engineering, by Tatu Labs.**
 
-Vector search sits behind much of modern AI, usually hidden inside a database. Burrow opens it up: small experiments you can move with your hands, running on an engine written to be read. It is a place to learn, not a competitor to Pinecone, Qdrant or pgvector.
+![Two vectors, A and B, with an angle between them. Extending B makes it longer but leaves the angle unchanged. Direction is what cosine similarity compares.](docs/images/hero.svg)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
-  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: two draggable vectors, A and B, on a grid with a 42.3 degree angle between them. Cards for dot product, lengths and cosine similarity are waiting for their functions to be written.">
-</picture>
+## Why
 
-*Experiment 01, as it is today. The dashed cards fill in as the engine functions are written.*
+Retrieval decides what an AI system gets to read before it answers, yet it often feels like a black box. Burrow lets engineers see how it works and test it for themselves: small experiments in the browser, running on an engine written to be read.
+
+It is a place to learn, not a competitor to Pinecone, Qdrant or pgvector.
 
 ## Status
 
 Early development.
 
-| Part | What it does | State |
-| --- | --- | --- |
-| Playground | Interactive experiments in the browser | First experiment built |
-| Engine | Vector math, storage and search | Similarity functions specified by tests, not written yet |
-| Benchmarks | Reproducible measurements of speed and quality | Planned |
-| MCP server | Lets AI agents use the engine | Planned |
-
-The similarity tests fail until those functions are written.
+| Part | State |
+| --- | --- |
+| Playground page | First experiment built |
+| Vector math | In progress, tests written first |
+| Vector store and exact search | Planned |
+| Benchmark | Planned |
+| MCP server | Planned |
 
 ## Experiment 01: Cosine similarity
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
+  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: draggable vectors A and B on a grid, 42.3 degrees apart. The cards for dot product, lengths and cosine similarity are waiting for their functions.">
+</picture>
+
+*The page as it is today. The remaining values appear as the core functions are written.*
+
 Drag either vector and watch what changes. Turning a vector changes the angle; stretching it does not. Cosine similarity depends only on that angle, which is why it is widely used to compare text embeddings.
 
-The page contains no similarity math of its own. It calls the functions in [`src/core/similarity.ts`](src/core/similarity.ts), so what you see is what the engine does.
-
-## Run it
+## Quick start
 
 Requires Node 26 or later.
 
@@ -49,7 +52,20 @@ Then open http://localhost:5173.
 | `npm run build` | Compile `src` to `dist` |
 | `npm run playground:build` | Build the playground to `playground/dist` |
 
-## Project layout
+The tests fail until the vector math is written.
+
+## How it works
+
+```mermaid
+flowchart LR
+  playground["Playground"] --> core["Core engine"]
+  cli["CLI (planned)"] -.-> core
+  mcp["MCP server (planned)"] -.-> core
+```
+
+The core holds the logic, and everything else calls it. The playground has no similarity math of its own: it runs the functions in [`src/core/similarity.ts`](src/core/similarity.ts), so what you see is what the engine does.
+
+## Project structure
 
 ```text
 src/core/     engine code
@@ -60,6 +76,19 @@ docs/         requirements and images
 
 Edge cases such as tied scores and zero vectors are covered in [docs/requirements.md](docs/requirements.md).
 
+## Roadmap to v0.1.0
+
+- [x] Project setup and first experiment page
+- [ ] Dot product, magnitude and cosine similarity
+- [ ] In-memory vector store with exact search
+- [ ] One reproducible benchmark
+- [ ] An article explaining the implementation
+- [ ] MCP server, once the core is ready
+
 ## AI assistance
 
 Built with AI coding agents.
+
+## License
+
+To be decided.

@@ -8,6 +8,20 @@ A vector database stores vectors with their data and finds the ones nearest to a
 
 Burrow is not a vector database. It is the exact search at the center of one.
 
+## Where it is used
+
+Vector search answers one question: what is most similar to this?
+
+| Use | What is compared | Published example |
+| --- | --- | --- |
+| Search | A question and documents | Facebook Search [19] |
+| Recommendations | What a person liked and other items | Pinterest [20] |
+| Giving a language model the right text | A question and pieces of documents | Retrieval-augmented generation [10] |
+
+These papers show vector search in use. They do not show that a separate vector database is needed: Facebook added it to a search system that it already had [19].
+
+It is the wrong tool for exact matches, such as an order number, a price or a date. A normal database does that better.
+
 ## 1. From text to vectors
 
 The idea is old. In 1975, Salton, Wong and Yang described documents as vectors, so that similar documents could be found by comparing them [2]. Their vectors were based on the words in each document.
@@ -63,15 +77,31 @@ The Faiss paper [9] is a good next read. It explains these choices as trade-offs
 
 Filters are harder than they look. If the index finds 10 neighbors and the filter then removes 9, one result is left. The survey names queries that mix attributes and vectors as one of five main obstacles [1].
 
-A separate product is not always needed. [pgvector](https://github.com/pgvector/pgvector) adds vector search to PostgreSQL. It searches exactly by default, and its documentation says that adding an approximate index trades some recall for speed.
+## 5. What are the options?
 
-## 5. How this helps a language model
+| Type | Examples | Consider it when |
+| --- | --- | --- |
+| Exact search in memory | Burrow | The collection is small |
+| Library | [Faiss](https://github.com/facebookresearch/faiss) | You will write the rest yourself |
+| Extension for a database | [pgvector](https://github.com/pgvector/pgvector) for PostgreSQL, [sqlite-vec](https://github.com/asg017/sqlite-vec) for SQLite | Your data is already there |
+| Open-source vector database | [Chroma](https://github.com/chroma-core/chroma), [Milvus](https://github.com/milvus-io/milvus), [Qdrant](https://github.com/qdrant/qdrant), [Weaviate](https://github.com/weaviate/weaviate) | Search is a large part of the product |
+| Managed service | [Pinecone](https://docs.pinecone.io/guides/get-started/overview) | You do not want to run servers |
 
-Retrieval-augmented generation (RAG) gives a language model passages found by a search. Lewis and others [10] introduced the name in 2020, using a vector index of Wikipedia and training the retriever and generator together. Many apps today do something simpler: search first, then put the passages in the prompt.
+The examples were checked on 2026-12-30 and are not a complete list. The last column is a judgment, not a measurement: these tools were not tested against each other here.
+
+A simple order to try them:
+
+1. Start with exact search and measure it.
+2. If it is too slow, or you need filters and saved data, try the extension for the database you already use. pgvector searches exactly by default, and its documentation says that adding an approximate index trades some recall for speed.
+3. Move to a separate vector database when you measure a problem that the extension cannot solve.
+
+## 6. How this helps a language model
+
+Retrieval-augmented generation (RAG) gives a language model passages found by a search. Lewis and others [10] introduced the name in 2020, using a vector index of Wikipedia and training the retriever and generator together. [Using Burrow with an LLM app](using-with-llms.md) describes how that could work here. Many apps today do something simpler: search first, then put the passages in the prompt.
 
 The model can only use what the search finds, and finding it is not always enough. Liu and others [11] tested several models and found that performance was often best when the useful passage was at the beginning or end of the input, and worse in the middle.
 
-## 6. Where it fails
+## 7. Where it fails
 
 **Similar is not correct.** In Burrow's third experiment, "Keep my email notifications on" finds "Turn off email notifications" with a score of 0.803. This is one example, but it fits a published result. NevIR [12] asked search models to rank two documents that differ only by a negation. Most did no better than random ranking.
 
@@ -83,7 +113,7 @@ The model can only use what the search finds, and finding it is not always enoug
 
 **The nearest neighbor is not always the best ranking.** In a short [notebook](https://github.com/karpathy/randomfun/blob/master/knn_vs_svm.ipynb), Andrej Karpathy suggests training a small classifier (an SVM) for each query instead, and says that in his experience it almost always works better. This is a practitioner's advice, not a peer-reviewed result. It would make a good experiment.
 
-## 7. A test we could run
+## 8. A test we could run
 
 This has not been done. The plan is written first so that the result cannot change the question.
 
@@ -115,5 +145,7 @@ This has not been done. The plan is written first so that the result cannot chan
 16. G. V. Cormack, C. L. A. Clarke, S. Buettcher. [Reciprocal rank fusion outperforms Condorcet and individual rank learning methods](https://doi.org/10.1145/1571941.1572114). *SIGIR*, 758–759, 2009.
 17. H. Steck, C. Ekanadham, N. Kallus. [Is cosine-similarity of embeddings really about similarity?](https://doi.org/10.1145/3589335.3651526) *Companion Proceedings of the ACM Web Conference*, 887–890, 2024. [Free version](https://arxiv.org/abs/2403.05440).
 18. K. Beyer, J. Goldstein, R. Ramakrishnan, U. Shaft. [When is "nearest neighbor" meaningful?](https://doi.org/10.1007/3-540-49257-7_15) *ICDT*, 217–235, 1999.
+19. J.-T. Huang and others. [Embedding-based retrieval in Facebook Search](https://doi.org/10.1145/3394486.3403305). *KDD*, 2553–2561, 2020. [Free version](https://arxiv.org/abs/2006.11632).
+20. A. Pal and others. [PinnerSage: Multi-modal user embedding framework for recommendations at Pinterest](https://doi.org/10.1145/3394486.3403280). *KDD*, 2311–2320, 2020. [Free version](https://arxiv.org/abs/2007.03634).
 
 Titles, authors and years were checked against Crossref, arXiv or the publisher. The claims come from the abstracts, not from a full reading of every paper.

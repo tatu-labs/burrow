@@ -1,6 +1,6 @@
 import { InvalidInputError } from "../src/core/errors.js";
 import { search, type SearchResult } from "../src/core/search.js";
-import { magnitude } from "../src/core/similarity.js";
+import { cosineSimilarity, dotProduct, magnitude } from "../src/core/similarity.js";
 import { $, makeDraggable, svgElement } from "./dom.js";
 import { createMovieStore, movies, rankByDotProduct } from "./movies.js";
 
@@ -72,6 +72,19 @@ function compare(byCosine: readonly SearchResult[], byDot: readonly { id: string
   return sameOrder ? "Both rankings agree here." : "Both lists have the same movies, in a different order.";
 }
 
+/** The four words, worked out by the engine for the taste and one movie. */
+function showWords(taste: Float32Array): void {
+  const movie = movies.find(({ title }) => title === "Double Feature")!;
+  const other = new Float32Array([movie.action, movie.romance]);
+  const [action, romance] = taste;
+  const length = magnitude(taste);
+  $("#word-vector").textContent = `(${action}, ${romance})`;
+  $("#word-dot").textContent = String(dotProduct(taste, other));
+  $("#word-sum").textContent = `${action} × ${movie.action} + ${romance} × ${movie.romance}`;
+  $("#word-length").textContent = length.toFixed(2);
+  $("#word-cosine").textContent = length === 0 ? "Not defined" : cosineSimilarity(taste, other).toFixed(2);
+}
+
 // ---------- Searching ----------
 
 function render(): void {
@@ -89,6 +102,8 @@ function render(): void {
   $("#tip-taste").setAttribute("transform", `translate(${action} ${-romance})`);
 
   const taste = new Float32Array([action, romance]);
+  showWords(taste);
+  $<HTMLButtonElement>("#longer").disabled = Math.max(action, romance) === 0 || 2 * Math.max(action, romance) > LIMIT;
   const byDot = rankByDotProduct(store, taste, k);
   showRanking("#by-dot", byDot, 1);
 
@@ -116,10 +131,16 @@ function render(): void {
 drawPlane();
 $("#size").textContent = String(store.size);
 for (const input of [actionInput, romanceInput, kInput]) input.addEventListener("input", render);
-makeDraggable($<SVGGElement>("#tip-taste"), $<SVGSVGElement>("#plane"), (p) => {
+
+function setTaste(action: number, romance: number): void {
   // A range input keeps its value inside its own limits and steps.
-  actionInput.value = String(p.x);
-  romanceInput.value = String(p.y);
+  actionInput.value = String(action);
+  romanceInput.value = String(romance);
   render();
-});
+}
+
+makeDraggable($<SVGGElement>("#tip-taste"), $<SVGSVGElement>("#plane"), (p) => setTaste(p.x, p.y));
+$("#action-fan").addEventListener("click", () => setTaste(5, 1));
+$("#romance-fan").addEventListener("click", () => setTaste(1, 5));
+$("#longer").addEventListener("click", () => setTaste(2 * actionInput.valueAsNumber, 2 * romanceInput.valueAsNumber));
 render();

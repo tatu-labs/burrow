@@ -69,6 +69,12 @@
             <output for="k" id="k-value"></output>
           </div>
 
+          <div class="buttons presets" role="group" aria-label="Example tastes">
+            <button type="button" id="action-fan">Action fan</button>
+            <button type="button" id="romance-fan">Romance fan</button>
+            <button type="button" id="longer">Same taste, longer arrow</button>
+          </div>
+
           <div class="rankings">
             <div class="card">
               <h2>Cosine <small>what the engine's search uses</small></h2>
@@ -84,6 +90,33 @@
         </section>
       </div>
 
+      <section aria-labelledby="words-title">
+        <h2 id="words-title">Four words, and you know enough</h2>
+        <p>These numbers follow your taste above. They compare it with Double Feature, the movie with a 9 for everything.</p>
+        <dl class="words">
+          <div>
+            <dt>Vector</dt>
+            <dd class="number" id="word-vector"></dd>
+            <dd>A list of numbers that describes something. You can draw it as an arrow.</dd>
+          </div>
+          <div>
+            <dt>Dot product</dt>
+            <dd class="number" id="word-dot"></dd>
+            <dd>Multiply the matching numbers, then add: <span id="word-sum"></span>. Big numbers push it up.</dd>
+          </div>
+          <div>
+            <dt>Length, or magnitude</dt>
+            <dd class="number" id="word-length"></dd>
+            <dd>How long your arrow is. It says how big the numbers are, not what kind of taste you have.</dd>
+          </div>
+          <div>
+            <dt>Cosine similarity</dt>
+            <dd class="number" id="word-cosine"></dd>
+            <dd>The dot product divided by both lengths. Only direction is left: 1 is the same way, 0 is a right angle.</dd>
+          </div>
+        </dl>
+      </section>
+
       <section class="lesson takeaways" aria-labelledby="takeaways-title">
         <h2 id="takeaways-title">Takeaways</h2>
         <ul>
@@ -91,6 +124,18 @@
           <li>Cosine compares direction. The dot product also rewards long arrows.</li>
           <li>A score is not "percent correct". 0.9 means a close direction, not a 90% chance that you will like the movie.</li>
         </ul>
+      </section>
+
+      <section class="ai" aria-labelledby="ai-title">
+        <h2 id="ai-title">Where the AI comes in</h2>
+        <p>Here, a person chose the movie numbers. For text, an AI model writes them. This is how a chatbot can search your documents.</p>
+        <ol class="flow">
+          <li><h3>Text becomes numbers</h3><p>A model turns your question into hundreds of numbers, called an embedding.</p></li>
+          <li><h3>Documents too</h3><p>Every document gets its own numbers, made by the same model.</p></li>
+          <li><h3>Compare directions</h3><p>Texts with a similar meaning usually land close by, even with different words.</p></li>
+          <li><h3>Keep the closest</h3><p>The best matches, called the top K, go to the chatbot to read before it answers.</p></li>
+        </ol>
+        <p>Burrow does the last two steps. One difference from the movies: in a real embedding, a single number rarely has a clear meaning like "action".</p>
       </section>
 
       <section class="example" aria-labelledby="example-title">

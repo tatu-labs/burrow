@@ -971,6 +971,62 @@ main > .takeaways {
   margin-top: 2.5rem;
 }
 
+/* Ranking */
+
+.presets {
+  margin-bottom: 1rem;
+}
+
+main > section[aria-labelledby="words-title"],
+.ai {
+  margin-top: 3rem;
+}
+
+.words {
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.words dt {
+  font-weight: 600;
+}
+
+.words .number {
+  color: var(--b);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--b);
+}
+
+.flow h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.flow p {
+  margin: 0;
+}
+
+@media (min-width: 52rem) {
+  .words {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* Inside a database */
 
 .inside {

@@ -2,6 +2,8 @@
 
 **An interactive laboratory for AI retrieval engineering, by Tatu Labs.**
 
+[Try it online](https://tatu-labs.github.io/burrow/)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/vector-database-layers-dark.gif">
   <img alt="Animation: the seven layers of a vector database stack up, then a search passes through the ones Burrow has: API, query, distance math and in-memory storage." src="docs/diagrams/vector-database-layers-light.gif">

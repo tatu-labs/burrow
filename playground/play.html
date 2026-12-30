@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Guess what an AI search finds, in three short rounds." />
+    <title>Play · Burrow Playground</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="site"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow Playground</p>
+        <nav aria-label="Experiments">
+          <a href="./play.html" aria-current="page">Play</a>
+          <a href="./index.html">01 Cosine similarity</a>
+          <a href="./search.html">02 Search</a>
+          <a href="./meaning.html">03 Search by meaning</a>
+        </nav>
+        <h1>Can you guess what the search finds?</h1>
+        <p>This search looks for meaning, not for matching words. Pick the sentence that you think it finds.</p>
+      </header>
+
+      <section class="lesson game" id="game" aria-labelledby="asked">
+        <p class="note" id="count"></p>
+        <h2 id="asked">Someone types: <q id="question"></q></h2>
+        <div id="choices" role="group" aria-label="What does the search find?"></div>
+        <div id="answer" hidden>
+          <h3 id="verdict" tabindex="-1"></h3>
+          <p id="why"></p>
+          <ol id="scores"></ol>
+          <p class="note">A higher score means a closer meaning, according to the model.</p>
+          <button type="button" id="continue">Next round</button>
+        </div>
+      </section>
+
+      <section class="lesson game" id="end" aria-labelledby="end-title" hidden>
+        <h2 id="end-title" tabindex="-1">You found its weak spot</h2>
+        <p>It matches the topic, but can miss the word "off".</p>
+        <ol class="path">
+          <li><strong>Play</strong> (done): you saw what a search by meaning finds.</li>
+          <li><a href="./index.html">See why it works</a>: how two arrows can be "close".</li>
+          <li><a href="./search.html">Change the ranking yourself</a>: how your taste in movies moves the results.</li>
+          <li><a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">Go deep</a>: what a vector database is, with the research papers.</li>
+        </ol>
+        <div class="buttons">
+          <a class="button" href="./meaning.html#own">Try your own sentences</a>
+          <button type="button" id="again">Play again</button>
+        </div>
+      </section>
+
+      <footer class="note">The sentences are invented. The scores are real: the search engine works them out on this page, from numbers made once with the model all-MiniLM-L6-v2.</footer>
+    </main>
+    <script type="module" src="./play.ts"></script>
+  </body>
+</html>

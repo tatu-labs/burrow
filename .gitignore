@@ -3,3 +3,8 @@ dist/
 coverage/
 .env*
 *.log
+
+# Local editor and agent settings
+.vscode/
+.idea/
+.claude/settings.local.json

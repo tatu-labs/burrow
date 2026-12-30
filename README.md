@@ -16,10 +16,10 @@ Early development.
 
 | Part | State |
 | --- | --- |
-| Playground page | First experiment built |
+| Playground | Two experiments built |
 | Vector math | Built and tested |
 | Vector store and exact search | Built and tested, in memory only |
-| Benchmark | Planned |
+| Benchmark | Built, five runs on one machine |
 | MCP server | Planned |
 
 ## Experiment 01: Cosine similarity
@@ -30,6 +30,27 @@ Early development.
 </picture>
 
 Follow the six-step lesson, or drag either vector and watch what changes. Turning a vector changes the angle; stretching it does not. Cosine similarity depends only on that angle, which is why it is widely used to compare text embeddings.
+
+## Experiment 02: Search
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
+  <img src="docs/images/search-light.png" alt="The search experiment: eight movies and a taste drawn as arrows, with sliders for action, romance and K. Cosine ranks Hard Landing first. The dot product ranks Double Feature first because its arrow is long.">
+</picture>
+
+Set a taste in movies and the engine ranks eight of them. Beside it is the ranking the dot product would give, where long arrows win even when they point elsewhere. The movies and their numbers are invented.
+
+## Benchmark
+
+Exact search over synthetic vectors with 128 dimensions, K = 10. Each number is the median of five runs, with the lowest and highest run in brackets.
+
+| Vectors | Query, median (ms) | Query, p95 (ms) | Memory (MB) |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 1.70 (1.66 to 1.99) | 2.37 (2.24 to 2.79) | 0.79 |
+| 10,000 | 19.6 (18.7 to 19.7) | 23.0 (21.7 to 24.1) | 8.07 |
+| 100,000 | 214 (208 to 218) | 257 (240 to 260) | 79.7 |
+
+Measured on 2026-12-30 with Node 26.15.1 on an AMD Ryzen 5 5600, in Ubuntu 24.04 on WSL2. Ten times more vectors takes about eleven times longer, because exact search looks at every one. [How it was measured, and its limits](docs/benchmark-methodology.md). The [raw samples](benchmarks/results) are in the repository.
 
 ## Quick start
 
@@ -49,6 +70,7 @@ Then open http://localhost:5173.
 | `npm run typecheck` | Check types, including the playground |
 | `npm run build` | Compile `src` to `dist` |
 | `npm run playground:build` | Build the playground to `playground/dist` |
+| `npm run bench` | Run the benchmark once, about a minute |
 
 ## How it works
 
@@ -61,15 +83,16 @@ flowchart LR
 
 The core holds the logic, and everything else calls it. The playground has no similarity math of its own: it runs the functions in [`src/core/similarity.ts`](src/core/similarity.ts), so what you see is what the engine does.
 
-The engine also has an in-memory [vector store](src/core/vector-store.ts) and [exact search](src/core/search.ts), which scores every stored vector and sorts the results. The playground does not show search yet.
+The engine also has an in-memory [vector store](src/core/vector-store.ts) and [exact search](src/core/search.ts), which scores every stored vector and sorts the results.
 
 ## Project structure
 
 ```text
 src/core/     engine code
 tests/unit/   engine tests
-playground/   the experiments page
-docs/         requirements and images
+playground/   the experiment pages
+benchmarks/   the benchmark and its raw results
+docs/         requirements, benchmark method and images
 ```
 
 Edge cases such as tied scores and zero vectors are covered in [docs/requirements.md](docs/requirements.md).
@@ -79,7 +102,7 @@ Edge cases such as tied scores and zero vectors are covered in [docs/requirement
 - [x] Project setup and first experiment page
 - [x] Dot product, magnitude and cosine similarity
 - [x] In-memory vector store with exact search
-- [ ] One reproducible benchmark
+- [x] One reproducible benchmark
 - [ ] An article explaining the implementation
 - [ ] MCP server, once the core is ready
 

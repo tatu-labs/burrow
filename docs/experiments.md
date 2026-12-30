@@ -2,7 +2,7 @@
 
 Retrieval decides what an AI system gets to read before it answers, yet it often feels like a black box. These three pages open it up. They run in the browser on the real engine. To start them, see the [quick start](../README.md#quick-start).
 
-New to this? Read [What is a vector database?](vector-databases.md) first.
+To begin with a short game, [guess what the search finds](https://tatu-labs.github.io/burrow/play.html). New to this? Read [What is a vector database?](vector-databases.md) first.
 
 ## Experiment 01: Cosine similarity
 

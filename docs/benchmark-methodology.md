@@ -41,7 +41,7 @@ The report refuses to mix runs that used different code, settings or machines. T
 | System | Ubuntu 24.04.3 LTS on WSL2, kernel 6.6.87.2 |
 | Node | 26.15.1 (V8 14.6) |
 | Date | 2026-12-30 |
-| Code | commit `65f1732`, no uncommitted changes |
+| Code | commit `0a5ac75`, no uncommitted changes. The raw files show its earlier id, `65f1732`: the history was later rewritten to edit two documents, not code |
 
 ## Results
 

@@ -104,7 +104,7 @@ A simple order to try them:
 
 ## 6. How this helps a language model
 
-Retrieval-augmented generation (RAG) gives a language model passages found by a search. Lewis and others [10] introduced the name in 2020, using a vector index of Wikipedia and training the retriever and generator together. [Using Burrow with an LLM app](using-with-llms.md) describes how that could work here. Many apps today do something simpler: search first, then put the passages in the prompt.
+Retrieval-augmented generation (RAG) gives a language model passages found by a search, so it can use them in its answer. Lewis and others introduced the name in a 2020 research paper [10]. [Using Burrow with an LLM app](using-with-llms.md) describes how that could work here. Many apps today do something simpler: search first, then put the passages in the prompt.
 
 The model can only use what the search finds, and finding it is not always enough. Liu and others [11] tested several models and found that performance was often best when the useful passage was at the beginning or end of the input, and worse in the middle.
 

@@ -247,12 +247,6 @@ dl {
   grid-column: 1 / -1;
 }
 
-.card[data-state="waiting"] {
-  border-style: dashed;
-  border-color: var(--axis);
-  background: transparent;
-}
-
 dt code,
 dt small {
   display: block;
@@ -275,10 +269,6 @@ dd {
 .card.main[data-state="value"] dd {
   font-size: 2.25rem;
   line-height: 1.2;
-}
-
-.card[data-state="waiting"] dd {
-  color: var(--muted);
 }
 
 #reading {

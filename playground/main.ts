@@ -8,7 +8,6 @@ interface Point {
 
 type Result =
   | { kind: "value"; value: number }
-  | { kind: "waiting" }
   | { kind: "invalid"; message: string }
   | { kind: "error"; message: string };
 
@@ -36,7 +35,6 @@ function run(fn: () => number): Result {
       : { kind: "error", message: `Returned ${String(value)}, expected a number` };
   } catch (error) {
     if (error instanceof InvalidInputError) return { kind: "invalid", message: error.message };
-    if (error instanceof Error && error.message === "Not implemented") return { kind: "waiting" };
     return { kind: "error", message: `Unexpected error: ${String(error)}` };
   }
 }
@@ -46,12 +44,11 @@ function format(value: number, digits = 3): string {
   return Number(text) === 0 ? (0).toFixed(digits) : text;
 }
 
-function showCard(id: string, functionName: string, result: Result): void {
+function showCard(id: string, result: Result): void {
   const card = $<HTMLElement>(id);
   card.dataset["state"] = result.kind;
   const texts = {
     value: () => (result.kind === "value" ? format(result.value) : ""),
-    waiting: () => `Waiting for your ${functionName}`,
     invalid: () => `Not defined here${"message" in result && result.message ? `: ${result.message}` : ""}`,
     error: () => ("message" in result ? result.message : ""),
   };
@@ -128,11 +125,11 @@ function render(): void {
 
   const va = new Float32Array([a.x, a.y]);
   const vb = new Float32Array([b.x, b.y]);
-  showCard("#card-dot", "dotProduct", run(() => engine.dotProduct(va, vb)));
-  showCard("#card-length-a", "magnitude", run(() => engine.magnitude(va)));
-  showCard("#card-length-b", "magnitude", run(() => engine.magnitude(vb)));
+  showCard("#card-dot", run(() => engine.dotProduct(va, vb)));
+  showCard("#card-length-a", run(() => engine.magnitude(va)));
+  showCard("#card-length-b", run(() => engine.magnitude(vb)));
   const cosine = run(() => engine.cosineSimilarity(va, vb));
-  showCard("#card-cosine", "cosineSimilarity", cosine);
+  showCard("#card-cosine", cosine);
   $("#reading").textContent = cosine.kind === "value" ? describe(cosine.value) : "";
 }
 

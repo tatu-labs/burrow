@@ -229,6 +229,29 @@ onButton("#longer", () => {
   return "B is longer. Its direction did not change.";
 });
 
+// ---------- Lesson ----------
+
+const steps = [...document.querySelectorAll<HTMLElement>("#steps article")];
+let current = 0;
+
+function parsePoint(text: string | undefined): Point {
+  const [x = 0, y = 0] = (text ?? "").split(",").map(Number);
+  return { x, y };
+}
+
+function showStep(index: number): void {
+  current = index;
+  steps.forEach((step, i) => step.toggleAttribute("hidden", i !== index));
+  const step = steps[index];
+  move("a", parsePoint(step?.dataset["a"]));
+  move("b", parsePoint(step?.dataset["b"]));
+  $("#back").toggleAttribute("disabled", index === 0);
+  $("#next").textContent = index === steps.length - 1 ? "Start again" : "Next";
+}
+
+$("#back").addEventListener("click", () => showStep(current - 1));
+$("#next").addEventListener("click", () => showStep((current + 1) % steps.length));
+
 drawGrid();
 makeMovable("a");
 makeMovable("b");

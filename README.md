@@ -17,8 +17,8 @@ Early development.
 | Part | State |
 | --- | --- |
 | Playground page | First experiment built |
-| Vector math | In progress, tests written first |
-| Vector store and exact search | Planned |
+| Vector math | Built and tested |
+| Vector store and exact search | Built and tested, in memory only |
 | Benchmark | Planned |
 | MCP server | Planned |
 
@@ -26,10 +26,8 @@ Early development.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
-  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: a guided lesson above draggable vectors A and B on a grid, 42.3 degrees apart. The cards for dot product, lengths and cosine similarity are waiting for their functions.">
+  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: a guided lesson above draggable vectors A and B on a grid, 42.3 degrees apart. The cards show a dot product of 11, lengths of 4.123 and 3.606, and a cosine similarity of 0.740.">
 </picture>
-
-*The page as it is today. The remaining values appear as the core functions are written.*
 
 Follow the six-step lesson, or drag either vector and watch what changes. Turning a vector changes the angle; stretching it does not. Cosine similarity depends only on that angle, which is why it is widely used to compare text embeddings.
 
@@ -52,8 +50,6 @@ Then open http://localhost:5173.
 | `npm run build` | Compile `src` to `dist` |
 | `npm run playground:build` | Build the playground to `playground/dist` |
 
-The tests fail until the vector math is written.
-
 ## How it works
 
 ```mermaid
@@ -64,6 +60,8 @@ flowchart LR
 ```
 
 The core holds the logic, and everything else calls it. The playground has no similarity math of its own: it runs the functions in [`src/core/similarity.ts`](src/core/similarity.ts), so what you see is what the engine does.
+
+The engine also has an in-memory [vector store](src/core/vector-store.ts) and [exact search](src/core/search.ts), which scores every stored vector and sorts the results. The playground does not show search yet.
 
 ## Project structure
 
@@ -79,8 +77,8 @@ Edge cases such as tied scores and zero vectors are covered in [docs/requirement
 ## Roadmap to v0.1.0
 
 - [x] Project setup and first experiment page
-- [ ] Dot product, magnitude and cosine similarity
-- [ ] In-memory vector store with exact search
+- [x] Dot product, magnitude and cosine similarity
+- [x] In-memory vector store with exact search
 - [ ] One reproducible benchmark
 - [ ] An article explaining the implementation
 - [ ] MCP server, once the core is ready

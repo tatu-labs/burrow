@@ -2,7 +2,7 @@
 
 Burrow is an interactive laboratory for AI retrieval engineering. It exists for transparency, education and experimentation, not to compete with vector databases. Understanding the code is part of done.
 
-- A human writes the first version of core algorithms in `src/core`. Explain, review and test them, but do not fill in a stub unless asked.
+- Agents may write core code in `src/core` when asked. A human must be able to explain it before it is released, so keep it readable and say why, not what, in comments.
 - `src/core` stays pure: no I/O, no network, no imports from the playground, CLI or MCP server (the last two are planned).
 - The playground calls the core and never repeats its math.
 - Put correctness before speed, and simple code before abstractions.

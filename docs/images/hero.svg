@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Burrow</title>
+  <desc id="desc">Two vectors, A and B, leave the same origin with an angle between them. A dashed line extends B: it is longer, but the angle is the same.</desc>
+  <style>
+    svg { --bg: #f6f7f5; --line: #dde2df; --text: #1b211f; --muted: #56615d; --a: #b4460f; --b: #1c5fb8 }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #151817; --line: #2a302e; --text: #e8ecea; --muted: #a0aba7; --a: #ff9c66; --b: #7db4ff }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--text) }
+    .label { font-size: 24px; font-weight: 700 }
+    .muted { fill: var(--muted) }
+  </style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" style="stroke: var(--line)" />
+    </pattern>
+    <marker id="head-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" style="fill: var(--a)" /></marker>
+    <marker id="head-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" style="fill: var(--b)" /></marker>
+  </defs>
+  <rect width="960" height="380" rx="12" style="fill: var(--bg)" />
+  <rect x="40" y="30" width="400" height="320" fill="url(#grid)" />
+  <g fill="none" stroke-width="5">
+    <path d="M178.5 294.8A80 80 0 0 0 153.5 250.5" style="stroke: var(--text)" stroke-width="3" />
+    <path d="M280 110 343 40" style="stroke: var(--b)" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round" />
+    <path d="M100 310 400 252" style="stroke: var(--a)" marker-end="url(#head-a)" />
+    <path d="M100 310 280 110" style="stroke: var(--b)" marker-end="url(#head-b)" />
+  </g>
+  <text class="label" x="408" y="258" style="fill: var(--a)">A</text>
+  <text class="label" x="292" y="128" style="fill: var(--b)">B</text>
+  <text class="label" x="196" y="262">θ</text>
+  <text x="500" y="150" font-size="56" font-weight="700">Burrow</text>
+  <text x="500" y="192" font-size="22">An interactive laboratory</text>
+  <text x="500" y="222" font-size="22">for AI retrieval engineering</text>
+  <text class="muted" x="500" y="272" font-size="17">Direction is what cosine similarity compares.</text>
+</svg>

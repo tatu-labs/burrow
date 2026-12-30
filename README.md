@@ -20,7 +20,7 @@ Early development.
 | Vector math | Built and tested |
 | Vector store and exact search | Built and tested, in memory only |
 | Benchmark | Built, five runs on one machine |
-| MCP server | Planned |
+| MCP server | Planned: [how it will work with LLM apps](docs/using-with-llms.md) |
 
 ## Experiment 01: Cosine similarity
 
@@ -109,7 +109,7 @@ src/core/     engine code
 tests/unit/   engine tests
 playground/   the experiment pages
 benchmarks/   the benchmark and its raw results
-docs/         requirements, benchmark method and images
+docs/         requirements, benchmark method, LLM plan and images
 ```
 
 Edge cases such as tied scores and zero vectors are covered in [docs/requirements.md](docs/requirements.md).

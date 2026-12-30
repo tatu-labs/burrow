@@ -138,10 +138,8 @@ Edge cases such as tied scores and zero vectors are covered in [docs/requirement
 
 Next: an MCP server, so AI agents can search with Burrow.
 
-## AI assistance
-
-Built with AI coding agents. The rules they follow are in [AGENTS.md](AGENTS.md).
-
 ## License
 
 To be decided.
+
+Built with AI coding agents. The rules they follow are in [AGENTS.md](AGENTS.md).

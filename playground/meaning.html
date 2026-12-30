@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search by meaning · Burrow Playground</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="site"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow Playground</p>
+        <nav aria-label="Experiments">
+          <a href="./index.html">01 Cosine similarity</a>
+          <a href="./search.html">02 Search</a>
+          <a href="./meaning.html" aria-current="page">03 Search by meaning</a>
+        </nav>
+        <h1>Experiment 03: Search by meaning</h1>
+        <p>An AI model turns each sentence into 384 numbers. The same engine then finds the sentences closest to your question, even when they share no words.</p>
+      </header>
+
+      <div class="lab meaning">
+        <form id="form" aria-label="Search">
+          <div class="field">
+            <label for="query">Question</label>
+            <input type="text" id="query" maxlength="300" readonly />
+          </div>
+          <div class="buttons" id="examples" role="group" aria-label="Example questions"></div>
+          <button type="submit" id="submit" hidden>Search</button>
+          <p id="status" class="note" role="status"></p>
+          <div class="field" id="sentences-field">
+            <label for="sentences">Sentences to search, one per line</label>
+            <textarea id="sentences" rows="10" maxlength="5000" readonly></textarea>
+          </div>
+          <div class="card" id="own">
+            <h2>Use your own sentences</h2>
+            <p>This downloads about 30 MB the first time: the library from jsDelivr and the AI model from Hugging Face. The model then runs in your browser, so what you type stays on this computer. It works best in English.</p>
+            <button type="button" id="load">Download the AI model</button>
+            <progress id="progress" max="1" hidden aria-label="Model download"></progress>
+            <p id="download-status" class="note" role="status"></p>
+          </div>
+        </form>
+
+        <section id="results" aria-label="Results">
+          <div class="rankings stacked">
+            <div class="card">
+              <h2>By meaning <small>cosine similarity of the numbers, five best</small></h2>
+              <ol id="by-meaning"></ol>
+            </div>
+            <div class="card">
+              <h2>By words <small>how many words of the question appear, for comparison</small></h2>
+              <ol id="by-words"></ol>
+              <p id="no-words" hidden>No sentence shares a word with this question.</p>
+            </div>
+          </div>
+          <p id="reading"></p>
+        </section>
+      </div>
+
+      <section class="lesson takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">Takeaways</h2>
+        <ul>
+          <li>Search by meaning can find the right sentence when no words match.</li>
+          <li>Close is not the same as correct. Opposite requests about one topic can score very high.</li>
+          <li>One of the 384 numbers has no clear meaning on its own. What is useful is comparing whole lists.</li>
+          <li>Many real systems use both kinds of search together, because each finds things the other misses.</li>
+        </ul>
+      </section>
+
+      <footer class="note">The example sentences are invented. Their numbers are real: they were made once with the model all-MiniLM-L6-v2 and saved with the page. Very common words, such as "the" and "my", are ignored when counting shared words.</footer>
+    </main>
+    <script type="module" src="./meaning.ts"></script>
+  </body>
+</html>

@@ -52,7 +52,7 @@ The MCP server and its embedding code will sit outside `src/core`. The engine st
 
 The server is meant to work with LLM apps that support MCP. It has not been tested with any app, because it does not exist yet.
 
-Many apps read a JSON file that lists their servers. The exact file and format depend on the app, so check its guide. This is a common shape, and the path is a placeholder:
+Many of these apps read a small settings file. The name and place of the file depend on the app, and the path here is a placeholder:
 
 ```json
 {
@@ -65,7 +65,7 @@ Many apps read a JSON file that lists their servers. The exact file and format d
 }
 ```
 
-The app starts the server as a program on your own computer, with that command, and talks to it over standard input and output. This is called the `stdio` transport. See the [MCP documentation](https://modelcontextprotocol.io).
+The app then starts the server as a program on your own computer and talks to it through standard input and output (`stdio`). See the [MCP documentation](https://modelcontextprotocol.io).
 
 ## Limits
 

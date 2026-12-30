@@ -1782,3 +1782,15 @@ td {
 .kinds tbody tr:last-child {
   color: var(--b);
 }
+
+/* Extra detail that a newcomer can skip */
+.kinds-more {
+  margin: 1.25rem 0;
+}
+
+.kinds-more summary {
+  width: fit-content;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-# Burrow
+<h1><img src="playground/public/icon.svg" alt="" width="72" height="72" align="middle"> Burrow</h1>
 
 **An interactive laboratory for AI retrieval engineering, by Tatu Labs.**
 

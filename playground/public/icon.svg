@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Burrow">
+  <rect width="64" height="64" rx="14" fill="#161918" />
+  <path d="M8.5 54V32a23.5 23.5 0 0 1 47 0v22" fill="none" stroke="#eef2f0" stroke-width="6" stroke-linecap="round" />
+  <path d="M32 51L25.4 30.6" stroke="#7ab5ff" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M22.1 20.6L32.6 28.7L18.4 33.3z" fill="#7ab5ff" stroke="#7ab5ff" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M32 51L40.7 40.7" stroke="#ff9860" stroke-width="6.5" stroke-linecap="round" />
+  <path d="M47.4 32.6L46.1 45.9L34.6 36.2z" fill="#ff9860" stroke="#ff9860" stroke-width="1.5" stroke-linejoin="round" />
+</svg>

@@ -53,6 +53,12 @@ small {
   font-size: 0.875rem;
 }
 
+.site {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 /* Lesson */
 
 .lesson {

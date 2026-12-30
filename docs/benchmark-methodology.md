@@ -45,7 +45,7 @@ The report refuses to mix runs that used different code, settings or machines. T
 
 ## Results
 
-Each cell is the median of the five runs, with the lowest and highest run in brackets.
+Each cell is the median of the five runs, with the lowest and highest run in brackets. The [raw samples](../benchmarks/results) are in the repository.
 
 | Vectors | Query, median (ms) | Query, p95 (ms) | Build, median (ms) | Memory (MB) |
 | ---: | ---: | ---: | ---: | ---: |

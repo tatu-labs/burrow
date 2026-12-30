@@ -3,9 +3,13 @@
 **An interactive laboratory for AI retrieval engineering, by Tatu Labs.**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.gif">
-  <img src="docs/images/demo-light.gif" alt="The Burrow playground in use. First, search by meaning: I can't log in finds How to reset a forgotten password, although they share no words. Keep my email notifications on wrongly finds Turn off email notifications. Then a taste in movies is dragged from action to romance, and the ranking changes with it.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/vector-database-layers-dark.gif">
+  <img alt="Animation: the seven layers of a vector database stack up, then a search passes through the ones Burrow has: API, query, distance math and in-memory storage." src="docs/diagrams/vector-database-layers-light.gif">
 </picture>
+
+The seven parts of a vector database. Burrow builds the four needed for a simple search.
+
+Blue layers find what is close, orange layers keep data safe, and Burrow leaves out the dashed ones on purpose. [What is a vector database?](docs/vector-databases.md) explains the ideas, with references to the research papers.
 
 ## Why
 
@@ -24,6 +28,13 @@ First version: small on purpose, and tested.
 | Vector store and exact search | Built and tested, in memory only |
 | Benchmark | Built, five runs on one machine |
 | MCP server | Planned: [how it will work with LLM apps](docs/using-with-llms.md) |
+
+## See it work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.gif">
+  <img src="docs/images/demo-light.gif" alt="The Burrow playground in use. First, search by meaning: I can't log in finds How to reset a forgotten password, although they share no words. Keep my email notifications on wrongly finds Turn off email notifications. Then a taste in movies is dragged from action to romance, and the ranking changes with it.">
+</picture>
 
 ## Experiment 01: Cosine similarity
 
@@ -95,19 +106,6 @@ Then open http://localhost:5173.
 | `npm run bench` | Run the benchmark once, about a minute |
 
 ## Architecture
-
-### What makes up a vector database
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/vector-database-layers-dark.gif">
-  <img alt="Animation: the seven layers of a vector database stack up, then a search passes through the ones Burrow has: API, query, distance math and in-memory storage." src="docs/diagrams/vector-database-layers-light.gif">
-</picture>
-
-Blue layers find what is close. Orange layers keep data safe. Burrow leaves out the dashed ones on purpose, so the search stays small enough to read. Real products draw these lines in different places.
-
-New to this? [What is a vector database?](docs/vector-databases.md) explains the ideas, with references to the research papers.
-
-### How Burrow is built
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/c4-2-containers-dark.svg">

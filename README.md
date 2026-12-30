@@ -89,18 +89,14 @@ Then open http://localhost:5173.
 | `npm run playground:build` | Build the playground to `playground/dist` |
 | `npm run bench` | Run the benchmark once, about a minute |
 
-## How it works
+## Architecture
 
-```mermaid
-flowchart LR
-  playground["Playground"] --> core["Core engine"]
-  cli["CLI (planned)"] -.-> core
-  mcp["MCP server (planned)"] -.-> core
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/c4-2-containers-dark.svg">
+  <img alt="Burrow's containers: a playground in the browser, a benchmark that writes JSON results, and a planned MCP server. Each one has the Burrow engine inside." src="docs/diagrams/c4-2-containers-light.svg">
+</picture>
 
-The core holds the logic, and everything else calls it. The playground has no similarity math of its own: it runs the functions in [`src/core/similarity.ts`](src/core/similarity.ts), so what you see is what the engine does.
-
-The engine also has an in-memory [vector store](src/core/vector-store.ts) and [exact search](src/core/search.ts), which scores every stored vector and sorts the results.
+The engine is a library in `src/core`. The playground and the benchmark each load it, so a new way to use Burrow doesn't change the search code. [See all three levels](docs/architecture.md).
 
 ## Project structure
 

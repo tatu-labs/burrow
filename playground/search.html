@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search · Burrow Playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="site">Burrow Playground</p>
+        <nav aria-label="Experiments">
+          <a href="./index.html">01 Cosine similarity</a>
+          <a href="./search.html" aria-current="page">02 Search</a>
+        </nav>
+        <h1>Experiment 02: Search</h1>
+        <p>Set your taste in movies. The engine finds the movies whose arrows point most nearly the same way.</p>
+      </header>
+
+      <div class="lab">
+        <section aria-label="Your taste">
+          <svg id="plane" viewBox="-0.8 -10.8 12 11.6" role="img" aria-label="Movies and your taste drawn as arrows. Action runs left to right, romance runs bottom to top.">
+            <defs>
+              <marker id="head-taste" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 10 5 0 10z" class="fill-b" />
+              </marker>
+            </defs>
+            <g id="grid"></g>
+            <text x="10" y="0.55" class="axis-name" text-anchor="end">Action →</text>
+            <text x="-0.3" y="-10" class="axis-name" text-anchor="end" transform="rotate(-90 -0.3 -10)">Romance →</text>
+            <g id="movies"></g>
+            <line id="line-taste" class="arrow stroke-b" marker-end="url(#head-taste)" />
+            <g id="tip-taste" class="tip tip-b">
+              <circle class="hit" r="0.9" />
+              <circle class="ring" r="0.36" />
+            </g>
+            <g id="titles"></g>
+          </svg>
+          <p class="note">Blue is your taste: drag its tip or use the sliders. Bold arrows are the top results by cosine.</p>
+        </section>
+
+        <section aria-label="Search">
+          <div class="controls">
+            <label for="action">Action</label>
+            <input type="range" id="action" min="0" max="10" step="0.5" value="5" />
+            <output for="action" id="action-value"></output>
+            <label for="romance">Romance</label>
+            <input type="range" id="romance" min="0" max="10" step="0.5" value="1" />
+            <output for="romance" id="romance-value"></output>
+            <label for="k">Results (K)</label>
+            <input type="range" id="k" min="1" max="8" step="1" value="3" />
+            <output for="k" id="k-value"></output>
+          </div>
+
+          <div class="rankings">
+            <div class="card">
+              <h2>Cosine <small>what the engine's search uses</small></h2>
+              <ol id="by-cosine"></ol>
+              <p id="error" hidden></p>
+            </div>
+            <div class="card">
+              <h2>Dot product <small>for comparison</small></h2>
+              <ol id="by-dot"></ol>
+            </div>
+          </div>
+          <p id="reading" role="status"></p>
+        </section>
+      </div>
+
+      <section class="lesson takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">Takeaways</h2>
+        <ul>
+          <li>Exact search looks at every vector. Here that is <span id="size"></span> movies for each search, whatever K is.</li>
+          <li>Cosine compares direction. The dot product also rewards long arrows.</li>
+          <li>A score is not "percent correct". 0.9 means a close direction, not a 90% chance that you will like the movie.</li>
+        </ul>
+      </section>
+
+      <footer class="note">The movies and their numbers are invented. They are not embeddings of real text, which have hundreds of dimensions or more.</footer>
+    </main>
+    <script type="module" src="./search.ts"></script>
+  </body>
+</html>

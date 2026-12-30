@@ -1,10 +1,6 @@
 import { InvalidInputError } from "../src/core/errors.js";
 import * as similarity from "../src/core/similarity.js";
-
-interface Point {
-  x: number;
-  y: number;
-}
+import { $, makeDraggable, svgElement, type Point } from "./dom.js";
 
 type Result =
   | { kind: "value"; value: number }
@@ -17,12 +13,6 @@ const ARC_RADIUS = 0.9;
 let engine: typeof similarity = similarity;
 let a: Point = { x: 4, y: 1 };
 let b: Point = { x: 2, y: 3 };
-
-function $<T extends Element>(selector: string): T {
-  const element = document.querySelector<T>(selector);
-  if (!element) throw new Error(`Missing element: ${selector}`);
-  return element;
-}
 
 // ---------- Calling the engine ----------
 
@@ -80,7 +70,7 @@ function turn(): number | null {
 }
 
 function drawVector(name: "a" | "b", p: Point): void {
-  // SVG's y axis points down, so y is flipped here and in pointFromEvent.
+  // SVG's y axis points down, so y is flipped.
   const line = $(`#line-${name}`);
   line.setAttribute("x2", String(p.x));
   line.setAttribute("y2", String(-p.y));
@@ -139,8 +129,7 @@ function drawGrid(): void {
       { x1: i, x2: i, y1: -LIMIT, y2: LIMIT },
       { x1: -LIMIT, x2: LIMIT, y1: i, y2: i },
     ]) {
-      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-      for (const [key, value] of Object.entries(ends)) line.setAttribute(key, String(value));
+      const line = svgElement("line", ends);
       if (i === 0) line.classList.add("axis");
       $("#grid").append(line);
     }
@@ -159,25 +148,10 @@ function move(name: "a" | "b", p: Point): void {
   render();
 }
 
-function pointFromEvent(event: PointerEvent): Point | null {
-  const matrix = $<SVGSVGElement>("#plane").getScreenCTM();
-  if (!matrix) return null;
-  const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-  return { x: snap(p.x), y: snap(-p.y) };
-}
-
 function makeMovable(name: "a" | "b"): void {
   const tip = $<SVGGElement>(`#tip-${name}`);
 
-  tip.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    tip.setPointerCapture(event.pointerId);
-  });
-  tip.addEventListener("pointermove", (event) => {
-    if (!tip.hasPointerCapture(event.pointerId)) return;
-    const p = pointFromEvent(event);
-    if (p) move(name, p);
-  });
+  makeDraggable(tip, $<SVGSVGElement>("#plane"), (p) => move(name, { x: snap(p.x), y: snap(p.y) }));
 
   const directions: Record<string, Point> = {
     ArrowLeft: { x: -1, y: 0 },

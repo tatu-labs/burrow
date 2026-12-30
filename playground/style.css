@@ -293,3 +293,127 @@ footer {
     display: none;
   }
 }
+
+/* Links between experiments */
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+nav a {
+  padding: 0.5rem 0;
+  color: var(--b);
+}
+
+nav a[aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Experiment 02 */
+
+.axis-name,
+text.movie {
+  fill: var(--muted);
+  font-size: 0.42px;
+}
+
+.movie line {
+  stroke: var(--axis);
+  stroke-width: 0.04;
+}
+
+.movie circle {
+  fill: var(--axis);
+}
+
+.movie.found line {
+  stroke: var(--text);
+  stroke-width: 0.08;
+}
+
+.movie.found circle {
+  fill: var(--text);
+}
+
+/* The outline keeps a title readable where an arrow passes behind it. */
+text.movie {
+  stroke: var(--surface);
+  stroke-width: 0.14;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+
+text.movie.found {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.5rem;
+  gap: 0 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.controls input {
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--b);
+}
+
+.controls output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rankings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.rankings h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.rankings h2 small {
+  display: block;
+  font-weight: 400;
+}
+
+.rankings ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.rankings li span {
+  margin-right: 0.5rem;
+}
+
+.rankings li strong {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rankings p {
+  margin: 0;
+}
+
+.takeaways {
+  margin: 1.5rem 0 0;
+}
+
+.takeaways ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}

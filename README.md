@@ -13,15 +13,17 @@ How does a computer know that "I can't log in" means "How to reset a forgotten p
   <img alt="Animation: the seven layers of a vector database stack up, then a search passes through the ones Burrow has: API, query, distance math and in-memory storage." src="docs/diagrams/vector-database-layers-light.gif">
 </picture>
 
-The seven parts of a vector database. Burrow builds the four needed for a simple search. It is a place to learn, not a competitor to Pinecone, Qdrant or pgvector.
+The seven layers of a vector database. Burrow implements four: API, query, distance math and in-memory storage. It leaves out the index, durability and distribution on purpose. It is a place to study retrieval, not a competitor to Pinecone, Qdrant or pgvector.
+
+This page starts simple on purpose, so anyone can jump in. Each section digs one layer deeper, and the technical terms go deeper with it.
 
 ## Burrow in 30 seconds
 
-| | | |
-| --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/play-dark.svg"><img src="docs/images/icons/play-light.svg" alt=""></picture> | **Play:** guess what the search finds. It can match sentences with no words in common, and it has a weak spot. | [Play](https://tatu-labs.github.io/burrow/play.html) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> | **Look inside:** the search engine is written from scratch in TypeScript, with 96 automated tests. | [See the code](src/core) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/chart-dark.svg"><img src="docs/images/icons/chart-light.svg" alt=""></picture> | **Check the numbers:** a search over 100,000 synthetic vectors takes 214 ms, with the method and limits published. | [See the benchmark](docs/benchmark-methodology.md) |
+| | |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/play-dark.svg"><img src="docs/images/icons/play-light.svg" alt=""></picture> **Play:** guess what the search finds. It can match sentences with no words in common, and it has a weak spot. | [Play](https://tatu-labs.github.io/burrow/play.html) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 96 automated tests. | [See the code](src/core) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/chart-dark.svg"><img src="docs/images/icons/chart-light.svg" alt=""></picture> **Check the numbers:** a search over 100,000 synthetic vectors takes 214 ms, with the method and limits published. | [See the benchmark](docs/benchmark-methodology.md) |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/see-dark.svg"><img src="docs/images/icons/see-light.svg" alt=""></picture>See it work
 
@@ -34,7 +36,7 @@ The seven parts of a vector database. Burrow builds the four needed for a simple
 | --- | --- |
 | [Cosine similarity](https://tatu-labs.github.io/burrow/) | Why direction matters more than length |
 | [Search](https://tatu-labs.github.io/burrow/search.html) | How a ranking changes with your taste in movies |
-| [Search by meaning](https://tatu-labs.github.io/burrow/meaning.html) | How an AI model's numbers find a sentence, and when that fails |
+| [Search by meaning](https://tatu-labs.github.io/burrow/meaning.html) | How embeddings rank sentences by meaning, and how negation breaks them |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/start-dark.svg"><img src="docs/images/icons/start-light.svg" alt=""></picture>Quick start
 
@@ -46,6 +48,24 @@ npm run playground
 ```
 
 Then open http://localhost:5173. [All commands and the project structure](docs/development.md)
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture>Under the hood
+
+Now the technical layer. If you work with search or AI systems, this is what to know before you read the code.
+
+| Concept | What it means | In Burrow |
+| --- | --- | --- |
+| **Embedding** | A learned map from text to a vector of d numbers, trained so that related texts land close together | all-MiniLM-L6-v2, d = 384, running in the browser |
+| **Similarity metric** | cos(q, x) = (q · x) / (‖q‖ ‖x‖). On unit vectors it equals the dot product and ranks the same as Euclidean distance | Written from scratch, clamped to [-1, 1] against rounding |
+| **Exact k-NN** | Score every vector and keep the best k. This is the ground truth for judging any index | O(n × d) to score, O(n log n) to sort |
+| **ANN index** | Skips most vectors, trading recall for speed: graphs (HNSW), partitions (IVF), with compression (PQ) to save memory | None yet. The exact baseline comes first |
+| **Recall@k** | The share of the true top k that an index returns. Latency means little without it | 1 by definition, because search is exact |
+| **Filtered search** | Filter after the search and you can get fewer than k results. Filter before it and a graph index can lose its connections | Not built |
+| **Hybrid search** | Lexical ranking (BM25) and dense vectors fail on different queries, so their rankings are often fused, for example with RRF | Not built. Experiment 03 compares vectors with plain word matching |
+
+**Measured:** with n = 100,000 synthetic vectors, d = 128 and k = 10, one query takes 214 ms at the median and 257 ms at p95. Each 10× in n costs 10.9× to 11.5×. Raw vectors need 4 × d bytes each, and JavaScript objects add about 285 bytes per record. [Method, limits and raw samples](docs/benchmark-methodology.md)
+
+**Known failure:** "Keep my email notifications on" retrieves "Turn off email notifications" with a cosine of 0.803. Embeddings capture the topic better than the negation. [The research behind it](docs/vector-databases.md#7-where-it-fails)
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/layers-dark.svg"><img src="docs/images/icons/layers-light.svg" alt=""></picture>Architecture
 
@@ -60,16 +80,16 @@ The engine is a library that the playground and the benchmark both load. [See al
 
 | Decision | Why | Cost |
 | --- | --- | --- |
-| Exact search, no index | Always finds the closest vectors, and gives a baseline for testing an index later | Time grows with the number of vectors |
-| Full sort for the ranking | Simple to read and test | Sorts everything to return K; a heap would do less work |
-| `Float32Array` storage | 4 bytes per number instead of 8 | Less precise than JavaScript's 64-bit numbers, so tests use tolerances |
-| Same score: ordered by id | The same search always gives the same order | One more comparison when scores are equal |
+| Exact k-NN, no ANN index | Perfect recall, and the ground truth for testing an index later | Latency grows linearly with n × d |
+| Full sort for the ranking | Simple to read and test | O(n log n). A bounded heap would need O(n log K) |
+| `Float32Array` storage | Half the memory of 64-bit floats | Rounding error, so tests compare with tolerances |
+| Ties broken by id | Deterministic results on every run | One more comparison when scores are equal |
 
 [All rules and edge cases](docs/requirements.md)
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/read-dark.svg"><img src="docs/images/icons/read-light.svg" alt=""></picture>Read more
 
-From easiest to deepest:
+The deepest layer, with the research:
 
 1. [The experiments](docs/experiments.md), with screenshots
 2. [What is a vector database?](docs/vector-databases.md), with the research papers

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cosine similarity · Burrow Playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="site">Burrow Playground</p>
+        <h1>Experiment 01: Cosine similarity</h1>
+        <p>Drag the tip of A or B. Watch which numbers change when you turn a vector, and which change when you stretch it.</p>
+      </header>
+
+      <div class="lab">
+        <section class="stage" aria-label="Vector plane">
+          <svg id="plane" viewBox="-6 -6 12 12" role="group" aria-label="Plane with vectors A and B">
+            <defs>
+              <marker id="head-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 10 5 0 10z" class="fill-a" />
+              </marker>
+              <marker id="head-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 10 5 0 10z" class="fill-b" />
+              </marker>
+            </defs>
+            <g id="grid" aria-hidden="true"></g>
+            <path id="arc" aria-hidden="true" />
+            <line id="line-a" class="arrow stroke-a" marker-end="url(#head-a)" />
+            <line id="line-b" class="arrow stroke-b" marker-end="url(#head-b)" />
+            <g id="tip-a" class="tip tip-a" tabindex="0" role="slider" aria-label="Tip of vector A" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
+              <circle class="hit" r="0.8" />
+              <circle class="ring" r="0.36" />
+              <text>A</text>
+            </g>
+            <g id="tip-b" class="tip tip-b" tabindex="0" role="slider" aria-label="Tip of vector B" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
+              <circle class="hit" r="0.8" />
+              <circle class="ring" r="0.36" />
+              <text>B</text>
+            </g>
+          </svg>
+          <p id="keys" class="note">Keyboard: press Tab to pick a tip, then use the arrow keys. Hold Shift for bigger steps.</p>
+        </section>
+
+        <section class="readout" aria-label="Measurements">
+          <dl>
+            <div class="card" id="card-angle">
+              <dt>Angle between A and B <small>measured from the drawing</small></dt>
+              <dd></dd>
+            </div>
+            <div class="card" id="card-dot">
+              <dt>Dot product <code>dotProduct(a, b)</code></dt>
+              <dd></dd>
+            </div>
+            <div class="card" id="card-length-a">
+              <dt>Length of A <code>magnitude(a)</code></dt>
+              <dd></dd>
+            </div>
+            <div class="card" id="card-length-b">
+              <dt>Length of B <code>magnitude(b)</code></dt>
+              <dd></dd>
+            </div>
+            <div class="card main" id="card-cosine">
+              <dt>Cosine similarity <code>cosineSimilarity(a, b)</code></dt>
+              <dd></dd>
+            </div>
+          </dl>
+          <p id="reading"></p>
+          <div class="buttons" role="group" aria-label="Move vector B">
+            <button type="button" id="same">Same direction</button>
+            <button type="button" id="right-angle">90 degrees</button>
+            <button type="button" id="opposite">Opposite</button>
+            <button type="button" id="longer">Make B longer</button>
+          </div>
+          <p id="message" class="note" role="status"></p>
+        </section>
+      </div>
+
+      <footer class="note">These are 2D vectors made by hand, not embeddings of real text.</footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

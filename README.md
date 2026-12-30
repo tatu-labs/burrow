@@ -57,6 +57,8 @@ The examples work without a download, because their vectors are saved in the rep
 
 The library is not an npm dependency, because installing it would add about 500 MB, most of it for servers. The versions are fixed in [`playground/embed.ts`](playground/embed.ts).
 
+New to this? [What is a vector database?](docs/vector-databases.md) explains the ideas, with references to the research papers.
+
 ## Benchmark
 
 Exact search over synthetic vectors with 128 dimensions, K = 10. Each number is the median of five runs, with the lowest and highest run in brackets.
@@ -105,7 +107,7 @@ src/core/     engine code
 tests/unit/   engine tests
 playground/   the experiment pages
 benchmarks/   the benchmark and its raw results
-docs/         requirements, benchmark method, LLM plan and images
+docs/         requirements, architecture, benchmark method, background, LLM plan and images
 ```
 
 Edge cases such as tied scores and zero vectors are covered in [docs/requirements.md](docs/requirements.md).

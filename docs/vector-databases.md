@@ -67,6 +67,11 @@ The Faiss paper [9] is a good next read. It explains these choices as trade-offs
 
 ## 4. What the database adds
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/vector-database-layers-dark.svg">
+  <img alt="Seven layers of a vector database: API, query, index, distance math, storage, durability and distribution. Burrow has the API, best K query, distance math and in-memory storage. It has no index, durability or distribution." src="diagrams/vector-database-layers-light.svg">
+</picture>
+
 | Part | Why it is needed | In Burrow? |
 | --- | --- | --- |
 | Records and exact search | Store vectors and find the nearest | Yes |

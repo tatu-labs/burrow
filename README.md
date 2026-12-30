@@ -98,6 +98,17 @@ Then open http://localhost:5173.
 
 ## Architecture
 
+### What makes up a vector database
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/vector-database-layers-dark.gif">
+  <img alt="Animation: the seven layers of a vector database stack up, then a search passes through the ones Burrow has: API, query, distance math and in-memory storage." src="docs/diagrams/vector-database-layers-light.gif">
+</picture>
+
+Blue layers find what is close. Orange layers keep data safe. Burrow leaves out the dashed ones on purpose, so the search stays small enough to read. Real products draw these lines in different places.
+
+### How Burrow is built
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/c4-2-containers-dark.svg">
   <img alt="Burrow's containers: a playground in the browser, a benchmark that writes JSON results, and a planned MCP server. Each one has the Burrow engine inside." src="docs/diagrams/c4-2-containers-light.svg">

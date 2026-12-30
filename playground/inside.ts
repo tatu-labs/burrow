@@ -2,6 +2,15 @@ import dark from "../docs/diagrams/c4-2-containers-dark.svg";
 import light from "../docs/diagrams/c4-2-containers-light.svg";
 import { $, svgElement } from "./dom.js";
 import { layers, trace } from "./layers.js";
+import { symbols } from "./symbols.js";
+
+function drawSymbol(name: string): SVGGElement {
+  const group = svgElement("g", { class: "symbol" });
+  const { lines, fills } = symbols[name]!;
+  if (lines) group.append(svgElement("path", { d: lines, class: "lines" }));
+  if (fills) group.append(svgElement("path", { d: fills, class: "fills" }));
+  return group;
+}
 
 const STEP_TIME = 1800;
 const follow = $<HTMLButtonElement>("#follow");
@@ -13,7 +22,9 @@ const items = layers.map((layer) => {
   button.type = "button";
   const name = document.createElement("strong");
   name.textContent = layer.name;
-  button.append(name);
+  const icon = svgElement("svg", { viewBox: "0 0 100 100", class: "layer-icon", "aria-hidden": "true" });
+  icon.append(drawSymbol(layer.name));
+  button.append(icon, name);
   if (!layer.built) {
     const mark = document.createElement("small");
     mark.textContent = "not in Burrow";
@@ -34,10 +45,14 @@ $("#layers").append(...items.map(({ item }) => item));
 // The bottom slab is drawn first, so that each one covers the slab below it.
 const slabs = layers.map((layer, i) => {
   const slab = svgElement("g", { class: layer.built ? "slab" : "slab missing" });
-  const y = 10 + i * 56;
+  const y = 10 + i * 104;
+  // Lays the flat symbol down on the top of the slab.
+  const symbol = drawSymbol(layer.name);
+  symbol.setAttribute("transform", `matrix(1.3 .5 -1.3 .5 150 ${y})`);
   slab.append(
     svgElement("path", { d: `M20 ${y + 50}L150 ${y + 100}L280 ${y + 50}V${y + 62}L150 ${y + 112}L20 ${y + 62}Z`, class: "side" }),
     svgElement("path", { d: `M150 ${y}L280 ${y + 50}L150 ${y + 100}L20 ${y + 50}Z` }),
+    symbol,
   );
   slab.addEventListener("click", () => choose(i));
   return slab;

@@ -19,10 +19,11 @@
       <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
       <nav aria-label="Learning path">
         <ol>
+          <li><a href="./start.html"><span>What is it?</span></a></li>
           <li><a href="./cosine.html" aria-current="page"><span>Two arrows</span></a></li>
           <li><a href="./search.html"><span>Ranking</span></a></li>
           <li><a href="./meaning.html"><span>Meaning</span></a></li>
-          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./inside.html"><span>Inside</span></a></li>
           <li><a href="./build.html"><span>Build it</span></a></li>
           <li><a href="./play.html"><span>Quiz</span></a></li>
         </ol>
@@ -31,14 +32,87 @@
     </div>
     <main>
       <header>
-        <p class="step">Step 1 of 6</p>
+        <p class="step">Step 2 of 7</p>
         <h1>Two arrows</h1>
-        <p>Search compares arrows. Drag the tip of A or B to see which numbers change when you turn an arrow, and which change when you stretch it.</p>
-        <p class="short"><strong>In short:</strong> To a computer, every sentence is an arrow. Arrows that point the same way mean similar things.</p>
+        <p>How does a computer know that two people like the same movies? Or that two sentences mean the same? It turns each one into an arrow, and checks if the arrows <strong>point the same way</strong>.</p>
+        <dl class="guide">
+          <div><dt>You already know</dt><dd>Text becomes a list of numbers, and a vector database finds the closest lists.</dd></div>
+          <div><dt>New idea</dt><dd>You can draw a list of numbers as an arrow. Same direction means alike.</dd></div>
+        </dl>
       </header>
 
-      <section class="lesson" aria-labelledby="lesson-title">
-        <h2 id="lesson-title">Learn it in 6 steps</h2>
+      <section class="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Try this</h2>
+        <ol id="tasks">
+          <li><strong>Find your twin.</strong> Drag your friend's arrow until it points the same way as yours.</li>
+          <li><strong>Find your opposite.</strong> Now point it the other way.</li>
+          <li><strong>Make it longer or shorter</strong>, without turning it. Does the score change?</li>
+        </ol>
+      </section>
+
+      <div class="lab">
+        <section class="stage" aria-label="Two tastes as arrows">
+          <svg id="plane" viewBox="-7 -6 14 12" role="group" aria-label="Your taste and a friend's taste, drawn as arrows">
+            <defs>
+              <marker id="head-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 10 5 0 10z" class="fill-a" />
+              </marker>
+              <marker id="head-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0 0 10 5 0 10z" class="fill-b" />
+              </marker>
+            </defs>
+            <g id="grid" aria-hidden="true"></g>
+            <text x="6.8" y="0.55" class="axis-name" text-anchor="end">action →</text>
+            <text x="0.2" y="-5.45" class="axis-name">↑ romance</text>
+            <path id="arc" aria-hidden="true" />
+            <line id="line-a" class="arrow stroke-a" marker-end="url(#head-a)" />
+            <line id="line-b" class="arrow stroke-b" marker-end="url(#head-b)" />
+            <g id="tip-a" class="tip tip-a" tabindex="0" role="slider" aria-label="Your arrow" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
+              <circle class="hit" r="0.8" />
+              <circle class="ring" r="0.36" />
+              <text>You</text>
+            </g>
+            <g id="tip-b" class="tip tip-b" tabindex="0" role="slider" aria-label="Your friend's arrow" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
+              <circle class="hit" r="0.8" />
+              <circle class="ring" r="0.36" />
+              <text>Friend</text>
+            </g>
+          </svg>
+          <p class="note">Right means you like action, and up means you like romance. The other way means you dislike it.</p>
+          <p id="keys" class="note">Keyboard: press Tab to pick a tip, then use the arrow keys. Hold Shift for bigger steps.</p>
+        </section>
+
+        <section class="readout" aria-label="Measurements">
+          <dl>
+            <div class="card main" id="card-cosine">
+              <dt>How alike are you? <small>1 is the same, 0 is unrelated, -1 is the opposite</small></dt>
+              <dd></dd>
+            </div>
+          </dl>
+          <p id="reading"></p>
+          <div class="buttons" role="group" aria-label="Move your friend's arrow">
+            <button type="button" id="same">Same direction</button>
+            <button type="button" id="right-angle">90 degrees</button>
+            <button type="button" id="opposite">Opposite</button>
+            <button type="button" id="longer">Make it longer</button>
+          </div>
+          <p id="message" class="note" role="status"></p>
+        </section>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">What you just learned</h2>
+        <ul>
+          <li><strong>Direction is the meaning.</strong> Arrows that point the same way are alike.</li>
+          <li><strong>This score ignores length.</strong> A bigger fan with the same taste is still your twin.</li>
+          <li>The score has a name: <strong>cosine similarity</strong>. Now you know what it measures.</li>
+        </ul>
+      </section>
+
+      <details class="math" id="math">
+        <summary>Show me the math</summary>
+        <p>A is your arrow, and B is your friend's. Each step moves the arrows above.</p>
+        <div class="lesson">
         <div id="steps" aria-live="polite">
           <article data-a="4,1" data-b="2,3">
             <h3>1. Two arrows, one question</h3>
@@ -81,38 +155,7 @@
           <button type="button" id="back" disabled>Back</button>
           <button type="button" id="next">Next</button>
         </div>
-      </section>
-
-      <div class="lab">
-        <section class="stage" aria-label="Vector plane">
-          <svg id="plane" viewBox="-6 -6 12 12" role="group" aria-label="Plane with vectors A and B">
-            <defs>
-              <marker id="head-a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M0 0 10 5 0 10z" class="fill-a" />
-              </marker>
-              <marker id="head-b" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M0 0 10 5 0 10z" class="fill-b" />
-              </marker>
-            </defs>
-            <g id="grid" aria-hidden="true"></g>
-            <path id="arc" aria-hidden="true" />
-            <line id="line-a" class="arrow stroke-a" marker-end="url(#head-a)" />
-            <line id="line-b" class="arrow stroke-b" marker-end="url(#head-b)" />
-            <g id="tip-a" class="tip tip-a" tabindex="0" role="slider" aria-label="Tip of vector A" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
-              <circle class="hit" r="0.8" />
-              <circle class="ring" r="0.36" />
-              <text>A</text>
-            </g>
-            <g id="tip-b" class="tip tip-b" tabindex="0" role="slider" aria-label="Tip of vector B" aria-describedby="keys" aria-valuemin="-5" aria-valuemax="5">
-              <circle class="hit" r="0.8" />
-              <circle class="ring" r="0.36" />
-              <text>B</text>
-            </g>
-          </svg>
-          <p id="keys" class="note">Keyboard: press Tab to pick a tip, then use the arrow keys. Hold Shift for bigger steps.</p>
-        </section>
-
-        <section class="readout" aria-label="Measurements">
+        </div>
           <dl>
             <div class="card" id="card-angle">
               <dt>Angle between A and B <small>measured from the drawing</small></dt>
@@ -130,30 +173,17 @@
               <dt>Length of B <code>magnitude(b)</code></dt>
               <dd></dd>
             </div>
-            <div class="card main" id="card-cosine">
-              <dt>Cosine similarity <code>cosineSimilarity(a, b)</code></dt>
-              <dd></dd>
-            </div>
           </dl>
-          <p id="reading"></p>
-          <div class="buttons" role="group" aria-label="Move vector B">
-            <button type="button" id="same">Same direction</button>
-            <button type="button" id="right-angle">90 degrees</button>
-            <button type="button" id="opposite">Opposite</button>
-            <button type="button" id="longer">Make B longer</button>
-          </div>
-          <p id="message" class="note" role="status"></p>
-        </section>
-      </div>
+      </details>
 
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">In the real world</h2>
-        <p>The same comparison works on text. In step 3, "I can't log in" scores 0.406 with "How to reset a forgotten password", but only 0.194 with "Close your account for good".</p>
+        <p>The same comparison works on text. In step 4, "I can't log in" scores 0.406 with "How to reset a forgotten password", but only 0.194 with "Close your account for good".</p>
       </section>
 
       <a class="next" href="./search.html"><span>Next: rank with arrows</span><small>From comparing two arrows to searching many.</small></a>
 
-      <footer class="note">These are 2D vectors made by hand, not embeddings of real text.</footer>
+      <footer class="note">These arrows have 2 numbers and are made by hand. In step 1, each text had 384.</footer>
     </main>
     <script type="module" src="./cosine.ts"></script>
   </body>

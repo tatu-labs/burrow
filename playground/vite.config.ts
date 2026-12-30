@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-const pages = ["index", "cosine", "search", "meaning", "inside", "build", "play"];
+const pages = ["index", "start", "cosine", "search", "meaning", "inside", "build", "play"];
 
 export default defineConfig({
   // The pages import the real engine code from ../src and a drawing from ../docs.

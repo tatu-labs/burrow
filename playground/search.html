@@ -19,10 +19,11 @@
       <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
       <nav aria-label="Learning path">
         <ol>
+          <li><a href="./start.html"><span>What is it?</span></a></li>
           <li><a href="./cosine.html"><span>Two arrows</span></a></li>
           <li><a href="./search.html" aria-current="page"><span>Ranking</span></a></li>
           <li><a href="./meaning.html"><span>Meaning</span></a></li>
-          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./inside.html"><span>Inside</span></a></li>
           <li><a href="./build.html"><span>Build it</span></a></li>
           <li><a href="./play.html"><span>Quiz</span></a></li>
         </ol>
@@ -31,11 +32,23 @@
     </div>
     <main>
       <header>
-        <p class="step">Step 2 of 6</p>
+        <p class="step">Step 3 of 7</p>
         <h1>Ranking</h1>
-        <p>Now one arrow is your taste in movies. The engine compares it with every movie and keeps the closest ones.</p>
-        <p class="short"><strong>In short:</strong> Search compares your arrow with many others and keeps the closest ones.</p>
+        <p>A movie app has thousands of movies and shows you three. How does it choose? It can compare <strong>your arrow with every movie's arrow</strong>, and keep the closest.</p>
+        <dl class="guide">
+          <div><dt>You already know</dt><dd>Two arrows that point the same way are alike.</dd></div>
+          <div><dt>New idea</dt><dd>Search is that same check, repeated for every item. Then keep the best few.</dd></div>
+        </dl>
       </header>
+
+      <section class="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Try this</h2>
+        <ol>
+          <li><strong>Press "Romance fan".</strong> Watch the top movies change.</li>
+          <li><strong>Drag the blue arrow</strong> to your own taste. Do you agree with the list?</li>
+          <li><strong>Move "Results (K)"</strong> to choose how many movies you get.</li>
+        </ol>
+      </section>
 
       <div class="lab">
         <section aria-label="Your taste">
@@ -75,25 +88,41 @@
           <div class="buttons presets" role="group" aria-label="Example tastes">
             <button type="button" id="action-fan">Action fan</button>
             <button type="button" id="romance-fan">Romance fan</button>
-            <button type="button" id="longer">Same taste, longer arrow</button>
           </div>
 
           <div class="rankings">
             <div class="card">
-              <h2>Cosine <small>what the engine's search uses</small></h2>
+              <h2>Top movies for you <small>1 means exactly your taste</small></h2>
               <ol id="by-cosine"></ol>
               <p id="error" hidden></p>
             </div>
-            <div class="card">
-              <h2>Dot product <small>for comparison</small></h2>
-              <ol id="by-dot"></ol>
-            </div>
           </div>
-          <p id="reading" role="status"></p>
         </section>
       </div>
 
-      <section aria-labelledby="words-title">
+      <section class="takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">What you just learned</h2>
+        <ul>
+          <li>Exact search looks at every vector. Here that is <span id="size"></span> movies for each search, whatever K is.</li>
+          <li>A score is not "percent correct". 0.9 means a close direction, not a 90% chance that you will like the movie.</li>
+        </ul>
+      </section>
+
+      <section class="ai" aria-labelledby="ai-title">
+        <h2 id="ai-title">Where the AI comes in</h2>
+        <p>Here, a person chose the movie numbers. For text, an AI model writes them. This is how a chatbot can search your documents.</p>
+        <ol class="flow">
+          <li><h3>Text becomes numbers</h3><p>A model turns your question into hundreds of numbers, called an embedding.</p></li>
+          <li><h3>Documents too</h3><p>Every document gets its own numbers, made by the same model.</p></li>
+          <li><h3>Compare directions</h3><p>Texts with a similar meaning usually land close by, even with different words.</p></li>
+          <li><h3>Keep the closest</h3><p>The best matches, called the top K, go to the chatbot to read before it answers.</p></li>
+        </ol>
+        <p>Burrow does the last two steps. One difference from the movies: in a real embedding, a single number rarely has a clear meaning like "action".</p>
+      </section>
+
+      <details class="math">
+        <summary>Show me the math</summary>
+        <section aria-labelledby="words-title">
         <h2 id="words-title">Four words, and you know enough</h2>
         <p>These numbers follow your taste above. They compare it with Double Feature, the movie with a 9 for everything.</p>
         <dl class="words">
@@ -120,26 +149,20 @@
         </dl>
       </section>
 
-      <section class="lesson takeaways" aria-labelledby="takeaways-title">
-        <h2 id="takeaways-title">Takeaways</h2>
-        <ul>
-          <li>Exact search looks at every vector. Here that is <span id="size"></span> movies for each search, whatever K is.</li>
-          <li>Cosine compares direction. The dot product also rewards long arrows.</li>
-          <li>A score is not "percent correct". 0.9 means a close direction, not a 90% chance that you will like the movie.</li>
-        </ul>
-      </section>
-
-      <section class="ai" aria-labelledby="ai-title">
-        <h2 id="ai-title">Where the AI comes in</h2>
-        <p>Here, a person chose the movie numbers. For text, an AI model writes them. This is how a chatbot can search your documents.</p>
-        <ol class="flow">
-          <li><h3>Text becomes numbers</h3><p>A model turns your question into hundreds of numbers, called an embedding.</p></li>
-          <li><h3>Documents too</h3><p>Every document gets its own numbers, made by the same model.</p></li>
-          <li><h3>Compare directions</h3><p>Texts with a similar meaning usually land close by, even with different words.</p></li>
-          <li><h3>Keep the closest</h3><p>The best matches, called the top K, go to the chatbot to read before it answers.</p></li>
-        </ol>
-        <p>Burrow does the last two steps. One difference from the movies: in a real embedding, a single number rarely has a clear meaning like "action".</p>
-      </section>
+        <section aria-labelledby="length-title">
+          <h2 id="length-title">Why not just use the dot product?</h2>
+          <p>Because it also rewards long arrows. Here is the list it would give for your taste:</p>
+          <div class="rankings">
+            <div class="card">
+              <h3>Dot product <small>for comparison</small></h3>
+              <ol id="by-dot"></ol>
+            </div>
+          </div>
+          <p id="reading" role="status"></p>
+          <div class="buttons"><button type="button" id="longer">Same taste, longer arrow</button></div>
+          <p class="note">The button doubles your arrow. The dot products change, and the cosine list above does not.</p>
+        </section>
+      </details>
 
       <section class="example" aria-labelledby="example-title">
         <h2 id="example-title">In the real world</h2>

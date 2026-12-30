@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What is a vector database? · Burrow</title>
+    <meta name="description" content="What is a vector database? See what it does, why AI apps use one, and when you do not need it, with a small search that you can try." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/start.html" />
+    <meta property="og:title" content="What is a vector database? · Burrow" />
+    <meta property="og:description" content="What is a vector database? See what it does, why AI apps use one, and when you do not need it, with a small search that you can try." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/start.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./start.html" aria-current="page"><span>What is it?</span></a></li>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html"><span>Meaning</span></a></li>
+          <li><a href="./inside.html"><span>Inside</span></a></li>
+          <li><a href="./build.html"><span>Build it</span></a></li>
+          <li><a href="./play.html"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
+    <main>
+      <header>
+        <p class="step">Step 1 of 7</p>
+        <h1>What is a vector database?</h1>
+        <p>It's a place to keep information that you can search by <strong>meaning</strong>, not only by exact words. Many AI apps use one to look things up before they answer you.</p>
+      </header>
+
+      <section class="why" aria-labelledby="why-title">
+        <div>
+          <h2 id="why-title">Why should you care?</h2>
+          <p>Because this search can be wrong, and the AI can still sound sure. We searched six foods for this sentence:</p>
+          <p class="said"><q>I'm allergic to peanuts</q></p>
+        </div>
+        <ol class="ranked foods" aria-label="The three closest foods">
+          <li class="best-row"><span>Peanut butter cookies</span><strong>0.527</strong></li>
+          <li><span>Peanut noodles</span><strong>0.497</strong></li>
+          <li class="safe"><span>Nut-free cookies</span><strong>0.490</strong></li>
+        </ol>
+        <div>
+          <p>The safe cookies came third. An AI that trusts this search could offer you the first result.</p>
+          <p>Learn how the search works, and you can tell <strong>why an AI app gets things wrong</strong>, and how to build a better one.</p>
+        </div>
+      </section>
+
+      <section class="first" aria-labelledby="first-title">
+        <h2 id="first-title">First, what is a database?</h2>
+        <p>It's a place where an app keeps information, so it can find it again later. Your phone's contacts work like this: you save a name and a number, and later you search for the name.</p>
+      </section>
+
+      <section class="first" aria-labelledby="compare-title">
+        <h2 id="compare-title">Why not use a normal database?</h2>
+        <p>Often you should. The most common kind is <strong>relational</strong>: it keeps facts in tables. It is great when you know exactly what to look for. A <strong>vector</strong> database is for when you only know what you mean.</p>
+        <figure class="compare">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) and (max-width: 40rem)" srcset="/images/databases-dark-narrow.png" />
+            <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="/images/databases-dark.png" />
+            <source media="(prefers-reduced-motion: reduce) and (max-width: 40rem)" srcset="/images/databases-light-narrow.png" />
+            <source media="(prefers-reduced-motion: reduce)" srcset="/images/databases-light.png" />
+            <source media="(prefers-color-scheme: dark) and (max-width: 40rem)" srcset="/images/databases-dark-narrow.gif" />
+            <source media="(prefers-color-scheme: dark)" srcset="/images/databases-dark.gif" />
+            <source media="(max-width: 40rem)" srcset="/images/databases-light-narrow.gif" />
+            <img src="/images/databases-light.gif" alt="Two searches. For order 1042, a relational database checks its table and finds the exact row, and a vector database is not made for this. For I can't log in, the table has no match for those words, and the vector database finds Reset a forgotten password, the closest meaning." />
+          </picture>
+          <figcaption class="note">A simplified drawing with invented data.</figcaption>
+        </figure>
+        <table class="kinds">
+          <caption class="note">Four common kinds of database</caption>
+          <thead><tr><th scope="col">Kind</th><th scope="col">Keeps</th><th scope="col">Good question for it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Relational</th><td>Tables with rows and columns</td><td>"Which orders did Ana make in May?"</td></tr>
+            <tr><th scope="row">Document</th><td>Flexible records, like forms</td><td>"Show me Ana's whole profile"</td></tr>
+            <tr><th scope="row">Key-value</th><td>One value for each name</td><td>"What is in this shopping cart?"</td></tr>
+            <tr><th scope="row"><strong>Vector</strong></th><td>Lists of numbers that stand for meaning</td><td>"Which page is about this problem?"</td></tr>
+          </tbody>
+        </table>
+        <p>They can work together, and one product can do both jobs. For example, <a href="https://github.com/pgvector/pgvector">pgvector</a> adds vector search to PostgreSQL, a relational database.</p>
+      </section>
+
+      <section class="try" aria-labelledby="try-title">
+        <h2 id="try-title">See what it does</h2>
+        <p>Imagine a help center with ten pages. <strong>Pick a question</strong>, then follow it down through the three parts.</p>
+        <div class="buttons" id="examples" role="group" aria-label="Example questions"></div>
+
+        <div class="part">
+          <h3>1. Words are not enough</h3>
+          <p>A simple keyword search looks for the same words. A vector database looks for a similar meaning.</p>
+          <dl class="versus">
+            <div><dt>Search by words</dt><dd id="by-words"></dd></div>
+            <div class="wins"><dt>Search by meaning</dt><dd id="by-meaning"></dd></div>
+          </dl>
+        </div>
+
+        <div class="part">
+          <h3>2. Meaning becomes numbers</h3>
+          <p>An AI model reads each text and turns it into 384 numbers. Each bar is one of the first 48: up is positive, down is negative.</p>
+          <dl class="lists">
+            <div><dt id="question"></dt><dd><svg id="question-bars" class="number-bars" role="img" aria-label="Numbers of the question"></svg></dd></div>
+            <div><dt id="closest"></dt><dd><svg id="found-bars" class="number-bars" role="img" aria-label="Numbers of the closest text"></svg></dd></div>
+          </dl>
+          <p>A list of numbers like this is called a <strong>vector</strong>. One bar says little on its own. What counts is how much the whole lists agree.</p>
+        </div>
+
+        <div class="part">
+          <h3>3. The database keeps the lists</h3>
+          <p>It stores one list for each page. Your question becomes a list too, and the database returns the closest ones.</p>
+          <div class="found">
+            <svg id="map" class="map" role="img"></svg>
+            <ol class="ranked" id="stored"></ol>
+          </div>
+          <p class="note">The orange dot is your question. Closer to it means a more similar meaning, and a higher score.</p>
+        </div>
+      </section>
+
+      <section class="ai" aria-labelledby="ai-title">
+        <h2 id="ai-title">Why do AI chatbots use one?</h2>
+        <p>A chatbot writes with a <strong>large language model (LLM)</strong>. It learned from a huge amount of text, but it never saw your company's files or this morning's news. Sending it every file is slow and costly. So the app looks things up for it first:</p>
+        <ol class="flow">
+          <li><h3>1. You ask</h3><p>"Can I return my shoes after 40 days?"</p></li>
+          <li><h3>2. The app searches</h3><p>A vector database finds the closest texts, such as the store's return rules.</p></li>
+          <li><h3>3. The LLM reads</h3><p>The app gives it your question and those texts.</p></li>
+          <li><h3>4. It answers</h3><p>It writes the answer from what it just read.</p></li>
+        </ol>
+        <p>This is called <strong>retrieval-augmented generation (RAG)</strong>: look it up first, then write. If part 2 finds the wrong text, part 4 can be wrong and still sound sure. <strong>That is why this search matters.</strong></p>
+        <p class="note">This part is a drawing: Burrow does the search, not the chatbot. Some chatbots search by words, or use both.</p>
+      </section>
+
+      <section class="takeaways" aria-labelledby="takeaways-title">
+        <h2 id="takeaways-title">So, what is it?</h2>
+        <ul>
+          <li>A <strong>vector</strong> is a list of numbers. Here, it stands for the meaning of a text.</li>
+          <li>A <strong>vector database</strong> stores those lists and finds the closest ones.</li>
+          <li><strong>AI apps use it to look things up</strong> before the LLM writes an answer.</li>
+          <li><strong>Closest is not always correct.</strong> Remember the peanuts.</li>
+        </ul>
+      </section>
+
+      <section class="example" aria-labelledby="example-title">
+        <h2 id="example-title">Do you need one?</h2>
+        <p>Not always. With a small collection, a plain list in memory can be enough. Burrow works that way, and it <a href="./inside.html#cost">searches 10,000 vectors in about 20 ms</a>. A database helps when you have much more data, or need to save it, filter it and share it between users.</p>
+        <p><a href="https://github.com/tatu-labs/burrow/blob/main/docs/vector-databases.md">Read the long version</a>, with 20 references.</p>
+      </section>
+
+      <a class="next" href="./cosine.html"><span>Next: how can a computer tell what is close?</span><small>Draw two lists as arrows, and compare them.</small></a>
+
+      <footer class="note">The help center texts are invented. Their results are real: the search engine works them out on this page, from numbers made once with the model all-MiniLM-L6-v2. The peanut scores were measured once with the same model and six short food names. You can repeat that test with <a href="./meaning.html#own">your own sentences</a> in step 4.</footer>
+    </main>
+    <script type="module" src="./start.ts"></script>
+  </body>
+</html>

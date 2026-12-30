@@ -47,13 +47,13 @@ function showCard(id: string, result: Result): void {
 
 function describe(cosine: number): string {
   if (Math.abs(cosine) > 1.001) return "Cosine similarity should stay between -1 and 1. Check your function.";
-  if (cosine >= 0.999) return "Same direction.";
-  if (cosine <= -0.999) return "Opposite directions.";
-  if (cosine >= 0.5) return "Similar: they point in close directions.";
-  if (cosine <= -0.5) return "Mostly opposite: they point away from each other.";
-  if (cosine >= 0.1) return "Slightly similar: closer to 90 degrees than to the same direction.";
+  if (cosine >= 0.999) return "Same direction: you two are twins.";
+  if (cosine <= -0.999) return "Opposite directions: what you like, your friend does not.";
+  if (cosine >= 0.5) return "Similar: you like many of the same things.";
+  if (cosine <= -0.5) return "Mostly opposite: the arrows point away from each other.";
+  if (cosine >= 0.1) return "Slightly similar: you share a little.";
   if (cosine <= -0.1) return "Slightly opposite: a little past 90 degrees.";
-  return "Unrelated: about 90 degrees apart.";
+  return "Unrelated: one taste says nothing about the other.";
 }
 
 // ---------- Drawing ----------
@@ -80,7 +80,7 @@ function drawVector(name: "a" | "b", p: Point): void {
   // The letter sits just past the tip, so it never covers the arrowhead.
   const direction = Math.atan2(p.y, p.x);
   const label = $(`#tip-${name} text`);
-  label.setAttribute("x", String(0.6 * Math.cos(direction)));
+  label.setAttribute("x", String((name === "a" ? 0.8 : 1.1) * Math.cos(direction)));
   label.setAttribute("y", String(-0.6 * Math.sin(direction)));
   tip.setAttribute("aria-valuenow", p.x.toFixed(1));
   tip.setAttribute("aria-valuetext", `x ${p.x.toFixed(1)}, y ${p.y.toFixed(1)}`);
@@ -121,6 +121,27 @@ function render(): void {
   const cosine = run(() => engine.cosineSimilarity(va, vb));
   showCard("#card-cosine", cosine);
   $("#reading").textContent = cosine.kind === "value" ? describe(cosine.value) : "";
+  if (cosine.kind === "value") checkTasks(cosine.value);
+}
+
+// ---------- Things to try ----------
+
+const tasks = document.querySelectorAll("#tasks li");
+/** The friend's arrow when it last turned, to notice when only its length changes. */
+let turned = { angle: 0, length: 0 };
+/** The page also moves the arrows, and only what the reader does counts. */
+let byReader = false;
+
+function finishTask(index: number): void {
+  if (byReader) tasks[index]!.classList.add("done");
+}
+
+function checkTasks(cosine: number): void {
+  if (cosine > 0.995) finishTask(0);
+  if (cosine < -0.995) finishTask(1);
+  const now = { angle: Math.atan2(b.y, b.x), length: Math.hypot(b.x, b.y) };
+  if (!byReader || Math.abs(now.angle - turned.angle) > 0.06) turned = now;
+  else if (Math.abs(now.length - turned.length) > 0.8) finishTask(2);
 }
 
 function drawGrid(): void {
@@ -141,10 +162,11 @@ function drawGrid(): void {
 const clamp = (n: number) => Math.min(LIMIT, Math.max(-LIMIT, n));
 const snap = (n: number) => Math.round(clamp(n) * 10) / 10;
 
-function move(name: "a" | "b", p: Point): void {
+function move(name: "a" | "b", p: Point, fromLesson = false): void {
   if (name === "a") a = p;
   else b = p;
   $("#message").textContent = "";
+  byReader = !fromLesson;
   render();
 }
 
@@ -179,7 +201,7 @@ function onButton(id: string, action: () => string | void): void {
 }
 
 function placeB(from: (p: Point) => Point): string | void {
-  if (isZero(a)) return "A is a zero vector, so it has no direction. Move A first.";
+  if (isZero(a)) return "Your arrow has no length, so it has no direction. Move it first.";
   move("b", from(a));
 }
 
@@ -193,11 +215,11 @@ onButton("#same", () =>
 onButton("#right-angle", () => placeB((p) => ({ x: -p.y, y: p.x })));
 onButton("#opposite", () => placeB((p) => ({ x: -p.x, y: -p.y })));
 onButton("#longer", () => {
-  if (isZero(b)) return "B is a zero vector, so it has no direction to grow in. Move B first.";
+  if (isZero(b)) return "Your friend's arrow has no length, so it has no direction to grow in. Move it first.";
   const scale = Math.min(1.25, LIMIT / reach(b));
-  if (scale < 1.001) return "B already reaches the edge of the plane.";
+  if (scale < 1.001) return "It already reaches the edge.";
   move("b", { x: b.x * scale, y: b.y * scale });
-  return "B is longer. Its direction did not change.";
+  return "It is longer, but the score is the same.";
 });
 
 // ---------- Lesson ----------
@@ -214,8 +236,8 @@ function showStep(index: number): void {
   current = index;
   steps.forEach((step, i) => step.toggleAttribute("hidden", i !== index));
   const step = steps[index];
-  move("a", parsePoint(step?.dataset["a"]));
-  move("b", parsePoint(step?.dataset["b"]));
+  move("a", parsePoint(step?.dataset["a"]), true);
+  move("b", parsePoint(step?.dataset["b"]), true);
   $("#back").toggleAttribute("disabled", index === 0);
   $("#next").textContent = index === steps.length - 1 ? "Start again" : "Next";
 }

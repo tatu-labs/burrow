@@ -51,6 +51,7 @@ Wrong dimensions, zero vectors, NaN, duplicate ids and a k that is not a positiv
 
 These pages need a browser with JavaScript. To read about them as text, use the learning path above.
 
+- [What is a vector database?](https://tatu-labs.github.io/burrow/start.html): what it does, and why it matters
 - [Two arrows](https://tatu-labs.github.io/burrow/cosine.html): why direction matters more than length
 - [Ranking](https://tatu-labs.github.io/burrow/search.html): dot product against cosine, with movies
 - [Meaning](https://tatu-labs.github.io/burrow/meaning.html): embeddings, and where they fail

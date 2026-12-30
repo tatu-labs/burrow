@@ -4,7 +4,7 @@
 
 [![CI status](https://github.com/tatu-labs/burrow/actions/workflows/ci.yml/badge.svg)](https://github.com/tatu-labs/burrow/actions/workflows/ci.yml) [![TypeScript](https://img.shields.io/badge/TypeScript-555?style=flat)](package.json) [![Node 26 or later](https://img.shields.io/badge/Node-26%2B-555?style=flat)](package.json) [![MIT license](https://img.shields.io/badge/license-MIT-555?style=flat)](LICENSE)
 
-How does a computer know that "I can't log in" means "How to reset a forgotten password"? [Learn it in six interactive steps](https://tatu-labs.github.io/burrow/).
+How does a computer know that "I can't log in" means "How to reset a forgotten password"? [Learn it in seven interactive steps](https://tatu-labs.github.io/burrow/).
 
 <a href="https://tatu-labs.github.io/burrow/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/try-online-dark.svg"><img src="docs/images/try-online-light.svg" alt="Try it online"></picture></a>
 
@@ -22,7 +22,7 @@ This page starts simple on purpose, so anyone can jump in. Each section digs one
 | | |
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/play-dark.svg"><img src="docs/images/icons/play-light.svg" alt=""></picture> **Learn by doing:** drag, search, write code and test yourself. It matches sentences with no words in common, and it has a weak spot. | [Start](https://tatu-labs.github.io/burrow/) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 123 automated tests. | [See the code](src/core) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 140 automated tests. | [See the code](src/core) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/chart-dark.svg"><img src="docs/images/icons/chart-light.svg" alt=""></picture> **Check the numbers:** a search over 100,000 synthetic vectors takes 214 ms, with the method and limits published. | [See the benchmark](docs/benchmark-methodology.md) |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/see-dark.svg"><img src="docs/images/icons/see-light.svg" alt=""></picture>See it work
@@ -34,12 +34,13 @@ This page starts simple on purpose, so anyone can jump in. Each section digs one
 
 | Step | What you learn |
 | --- | --- |
-| 1. [Two arrows](https://tatu-labs.github.io/burrow/cosine.html) | Why direction matters more than length |
-| 2. [Ranking](https://tatu-labs.github.io/burrow/search.html) | How a ranking changes with your taste in movies |
-| 3. [Meaning](https://tatu-labs.github.io/burrow/meaning.html) | How embeddings rank sentences by meaning, and how negation breaks them |
-| 4. [Inside a database](https://tatu-labs.github.io/burrow/inside.html) | The seven layers, the cost of exact search, and the architecture |
-| 5. [Build it](https://tatu-labs.github.io/burrow/build.html) | How to write a search engine yourself, in four small functions |
-| 6. [Quiz](https://tatu-labs.github.io/burrow/play.html) | What you remember, in six questions |
+| 1. [What is it?](https://tatu-labs.github.io/burrow/start.html) | What a vector database is, and why it matters |
+| 2. [Two arrows](https://tatu-labs.github.io/burrow/cosine.html) | Why direction matters more than length |
+| 3. [Ranking](https://tatu-labs.github.io/burrow/search.html) | How a ranking changes with your taste in movies |
+| 4. [Meaning](https://tatu-labs.github.io/burrow/meaning.html) | How embeddings rank sentences by meaning, and how negation breaks them |
+| 5. [Inside a database](https://tatu-labs.github.io/burrow/inside.html) | The seven layers, the cost of exact search, and the architecture |
+| 6. [Build it](https://tatu-labs.github.io/burrow/build.html) | How to write a search engine yourself, in four small functions |
+| 7. [Quiz](https://tatu-labs.github.io/burrow/play.html) | What you remember, in six questions |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/start-dark.svg"><img src="docs/images/icons/start-light.svg" alt=""></picture>Quick start
 

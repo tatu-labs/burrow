@@ -644,8 +644,9 @@ a:focus-visible {
   }
 
   .top nav a {
+    position: relative;
     justify-content: center;
-    min-width: 2.75rem;
+    min-width: 2.25rem;
     white-space: nowrap;
   }
 
@@ -791,7 +792,7 @@ figure {
 
 /* Home */
 
-/* The rings are enough here. Step 3 explains the numbers on them. */
+/* The rings are enough here. Step 4 explains the numbers on them. */
 .how .circle-score {
   display: none;
 }
@@ -1523,6 +1524,261 @@ td {
   }
 
   #layers {
-    min-height: 27rem;
+    min-height: 30rem;
   }
+}
+
+/* What is it? */
+
+.why {
+  display: grid;
+  gap: 1rem 3rem;
+  margin: 2.5rem 0 3.5rem;
+}
+
+.why h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.why p {
+  max-width: 38rem;
+  font-size: 1.125rem;
+}
+
+.why .said {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.why .foods {
+  align-self: center;
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.foods li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.foods .best-row {
+  color: var(--a);
+  font-weight: 700;
+}
+
+.foods .safe {
+  color: var(--b);
+}
+
+.part {
+  max-width: 46rem;
+  margin-top: 2.5rem;
+}
+
+.part h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.versus,
+.lists {
+  gap: 1rem 2rem;
+}
+
+.lists {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.versus div,
+.lists div {
+  padding-left: 1rem;
+  border-left: 4px solid var(--axis);
+}
+
+.versus .wins {
+  border-color: var(--b);
+}
+
+.versus dt {
+  color: var(--muted);
+}
+
+.versus dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+@media (min-width: 52rem) {
+  .why {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .why .foods {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* The start of every step */
+
+.guide {
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.guide div {
+  padding-left: 1rem;
+  border-left: 4px solid var(--axis);
+}
+
+.guide div:last-child {
+  border-color: var(--b);
+}
+
+.guide dt {
+  color: var(--muted);
+}
+
+.tasks {
+  margin-bottom: 2rem;
+}
+
+.tasks ol {
+  margin: 0;
+  padding-left: 1.5rem;
+  font-size: 1.125rem;
+}
+
+.tasks li {
+  padding: 0.25rem 0;
+}
+
+.tasks .done::marker {
+  content: "✓  ";
+  color: var(--b);
+  font-weight: 700;
+}
+
+.tasks .done {
+  color: var(--muted);
+}
+
+.math {
+  margin-top: 2.5rem;
+  padding: 0.5rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.math > summary {
+  padding: 0.625rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.math h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.number-bars {
+  border: 0;
+  background: none;
+}
+
+.number-bars .up {
+  fill: var(--b);
+}
+
+.number-bars .down {
+  fill: var(--a);
+}
+
+@media (max-width: 40rem) {
+  .guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.symbol {
+  --ink: var(--text);
+}
+
+.missing .symbol {
+  --ink: var(--muted);
+}
+
+.slab.selected .symbol {
+  --ink: var(--bg);
+}
+
+:is(#stack .missing.selected, #layers .missing.selected) .symbol {
+  --ink: var(--a);
+}
+
+#layers .selected:not(.missing) .symbol {
+  --ink: var(--b);
+}
+
+:is(#stack, .layer-icon) .symbol .lines {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-dasharray: none;
+  stroke-linejoin: round;
+}
+
+:is(#stack, .layer-icon) .symbol .fills {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.layer-icon {
+  flex: none;
+  width: 1.75rem;
+  border: 0;
+  background: none;
+}
+
+#layers button {
+  align-items: center;
+}
+
+#stack {
+  max-width: 16rem;
+}
+
+.first {
+  margin-bottom: 3.5rem;
+}
+
+.first .versus {
+  max-width: 46rem;
+  margin-top: 1rem;
+}
+
+.compare {
+  max-width: 46rem;
+  margin: 1.5rem 0;
+}
+
+.compare img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.kinds {
+  max-width: 46rem;
+}
+
+.kinds tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.kinds tbody tr:last-child {
+  color: var(--b);
 }

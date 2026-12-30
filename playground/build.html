@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build a vector search engine in your browser · Burrow</title>
+    <meta name="description" content="Write a small vector search engine in JavaScript, one function at a time. Each check compares your answer with a real engine." />
+    <link rel="canonical" href="https://tatu-labs.github.io/burrow/build.html" />
+    <meta property="og:title" content="Build a vector search engine in your browser · Burrow" />
+    <meta property="og:description" content="Write a small vector search engine in JavaScript, one function at a time. Each check compares your answer with a real engine." />
+    <meta property="og:url" content="https://tatu-labs.github.io/burrow/build.html" />
+    <meta property="og:image" content="https://tatu-labs.github.io/burrow/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="top">
+      <a class="site" href="./index.html"><img src="/icon.svg" alt="" width="28" height="28" /> Burrow</a>
+      <nav aria-label="Learning path">
+        <ol>
+          <li><a href="./cosine.html"><span>Two arrows</span></a></li>
+          <li><a href="./search.html"><span>Ranking</span></a></li>
+          <li><a href="./meaning.html"><span>Meaning</span></a></li>
+          <li><a href="./inside.html"><span>Inside a database</span></a></li>
+          <li><a href="./build.html" aria-current="page"><span>Build it</span></a></li>
+          <li><a href="./play.html"><span>Quiz</span></a></li>
+        </ol>
+      </nav>
+      <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
+    </div>
+    <main>
+      <header>
+        <h1>Build it</h1>
+        <p>Write the search engine yourself: four small functions in JavaScript. Each check compares your answer with Burrow's own engine.</p>
+      </header>
+
+      <ol id="challenges" class="challenges" aria-label="Functions"></ol>
+
+      <div class="workbench">
+        <section aria-labelledby="title">
+          <h2 id="title"></h2>
+          <p id="task"></p>
+          <details>
+            <summary>Give me a hint</summary>
+            <p id="hint"></p>
+          </details>
+          <details>
+            <summary>Show one solution</summary>
+            <pre><code id="solution"></code></pre>
+          </details>
+        </section>
+
+        <section aria-label="Your code">
+          <label for="code">Your code</label>
+          <textarea id="code" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="code-note"></textarea>
+          <p id="code-note" class="note">It runs only in your browser, and your work is saved here. Ctrl + Enter runs the checks.</p>
+          <div class="buttons">
+            <button type="button" class="primary" id="check">Run the checks</button>
+            <button type="button" id="next" hidden>Next function</button>
+            <button type="button" id="reset">Start over</button>
+          </div>
+          <p id="result" role="status"></p>
+          <ol id="checks"></ol>
+        </section>
+      </div>
+
+      <section id="yours" class="yours" aria-labelledby="yours-title" hidden>
+        <h2 id="yours-title">You built a search engine</h2>
+        <p>These results come from your code, not from Burrow. Change the taste and watch it search.</p>
+        <div class="controls">
+          <label for="action">Action</label>
+          <input type="range" id="action" min="1" max="10" value="5" />
+          <output for="action" id="action-value"></output>
+          <label for="romance">Romance</label>
+          <input type="range" id="romance" min="1" max="10" value="1" />
+          <output for="romance" id="romance-value"></output>
+        </div>
+        <ol id="found" aria-live="polite"></ol>
+        <p>Now compare it with <a href="https://github.com/tatu-labs/burrow/tree/main/src/core">Burrow's version</a>. It does the same work, and also rejects bad input, such as an arrow with no length.</p>
+      </section>
+
+      <a class="next" href="./play.html"><span>Next: test yourself</span><small>Six questions about what you saw.</small></a>
+    </main>
+    <script type="module" src="./build.ts"></script>
+  </body>
+</html>

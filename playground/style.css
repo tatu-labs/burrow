@@ -663,7 +663,7 @@ a:focus-visible {
   }
 }
 
-.button.primary {
+:is(.button, button).primary {
   border-color: var(--b);
   background: var(--b);
   color: light-dark(#ffffff, #10151c);
@@ -1024,6 +1024,109 @@ main > section[aria-labelledby="words-title"],
 @media (min-width: 52rem) {
   .words {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Build it */
+
+.challenges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.challenges [aria-current] {
+  border-color: var(--b);
+  box-shadow: inset 0 0 0 1px var(--b);
+}
+
+.workbench {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+.workbench section {
+  min-width: 0;
+}
+
+.workbench h2 {
+  margin: 0 0 0.5rem;
+}
+
+.workbench summary {
+  padding: 0.625rem 0;
+  cursor: pointer;
+}
+
+.workbench pre {
+  margin: 0;
+  overflow-x: auto;
+}
+
+#code {
+  margin-top: 0.25rem;
+  font: 1rem/1.5 ui-monospace, monospace;
+  tab-size: 2;
+  white-space: pre;
+}
+
+#code:focus-visible {
+  outline: 3px solid var(--b);
+  outline-offset: 2px;
+}
+
+#code-note {
+  margin: 0.5rem 0 1rem;
+}
+
+#result {
+  min-height: 1.5em;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+#checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#checks li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--b);
+  overflow-wrap: anywhere;
+}
+
+#checks .bad {
+  border-color: var(--a);
+}
+
+#checks p {
+  margin: 0;
+}
+
+.yours {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.yours .controls {
+  max-width: 32rem;
+}
+
+#found {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+@media (min-width: 52rem) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   }
 }
 

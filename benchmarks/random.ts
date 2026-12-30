@@ -1,0 +1,21 @@
+/**
+ * A small seeded generator (mulberry32) that returns numbers from 0 up to 1.
+ * Math.random cannot be seeded, so its runs could not be repeated.
+ */
+export function createRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
+
+/** Synthetic vectors with every value spread evenly between -1 and 1. */
+export function randomVectors(random: () => number, count: number, dimension: number): Float32Array[] {
+  return Array.from({ length: count }, () =>
+    Float32Array.from({ length: dimension }, () => random() * 2 - 1),
+  );
+}

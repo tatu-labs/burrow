@@ -61,7 +61,7 @@ If an index finds 9 of the 10 true nearest vectors, recall@10 is 0.9. A speed wi
 | Graph in memory | Link near vectors, then walk from one to the next toward the query | Malkov and Yashunin, HNSW [7] |
 | Graph on an SSD | Keep most of the graph on disk, to use less memory | Subramanya and others, DiskANN, 2019 [8] |
 
-HNSW builds several layers. The top layers have few vectors and allow long jumps, and the bottom layer has all of them. The authors report that search time grows about logarithmically with the size of the collection [7].
+HNSW builds several layers. The top layers have few vectors and allow long jumps, and the bottom layer has all of them. The authors argue that search time grows about logarithmically with the size of the collection, and their tests on low-dimensional data agree [7].
 
 The Faiss paper [9] is a good next read. It explains these choices as trade-offs between speed, memory and accuracy.
 
@@ -112,9 +112,9 @@ The model can only use what the search finds, and finding it is not always enoug
 
 **Similar is not correct.** In Burrow's third experiment, "Keep my email notifications on" finds "Turn off email notifications" with a score of 0.803. This is one example, but it fits a published result. NevIR [12] asked search models to rank two documents that differ only by a negation. Most did no better than random ranking.
 
-**Vector search does not always beat word search.** Dense Passage Retrieval [13] beat a strong word search, BM25 [14], by 9 to 19 percentage points in top-20 accuracy on most of the question answering datasets it tested. BEIR [15] tested 18 datasets without training on them. There, BM25 was a robust baseline and dense models often did worse. The result depends on the data, so test on your own. Lists from both kinds of search can also be combined, for example with reciprocal rank fusion [16].
+**Vector search does not always beat word search.** Dense Passage Retrieval [13] beat a strong word search, BM25 [14], by 9 to 19 percentage points in top-20 accuracy on most of the question answering datasets it tested. SQuAD was the exception: there, BM25 did better. BEIR [15] tested 18 datasets without training on them. There, BM25 was a robust baseline and dense models often did worse. The result depends on the data, so test on your own. Lists from both kinds of search can also be combined, for example with reciprocal rank fusion [16].
 
-**A cosine score has no universal meaning.** Steck, Ekanadham and Kallus [17] show that for some models, cosine similarity can give arbitrary results, depending on how the model was trained. A score of 0.8 from one model cannot be compared with 0.8 from another.
+**A cosine score has no universal meaning.** Steck, Ekanadham and Kallus [17] show that for some linear models, cosine similarity can give arbitrary results, depending on how the model was trained. They warn that deep models may have the same problem. A score of 0.8 from one model cannot be compared with 0.8 from another.
 
 **Many dimensions can make "nearest" weak.** Beyer and others [18] show that under broad conditions, the nearest and farthest points become almost equally distant as dimensions increase. Real embeddings have structure, so this does not make them useless, but it is a reason not to test only with random vectors. Burrow's speed benchmark uses random vectors, so it says nothing about search quality.
 
@@ -138,7 +138,7 @@ This has not been done. The plan is written first so that the result cannot chan
 2. G. Salton, A. Wong, C. S. Yang. [A vector space model for automatic indexing](https://doi.org/10.1145/361219.361220). *Communications of the ACM* 18(11), 613–620, 1975.
 3. N. Reimers, I. Gurevych. [Sentence-BERT: Sentence embeddings using Siamese BERT-networks](https://doi.org/10.18653/v1/D19-1410). *EMNLP-IJCNLP*, 2019. [Free version](https://arxiv.org/abs/1908.10084).
 4. M. Aumüller, E. Bernhardsson, A. Faithfull. [ANN-Benchmarks: A benchmarking tool for approximate nearest neighbor algorithms](https://doi.org/10.1016/j.is.2019.02.006). *Information Systems* 87, 101374, 2020. [Free version](https://arxiv.org/abs/1807.05614).
-5. P. Indyk, R. Motwani. [Approximate nearest neighbors](https://doi.org/10.1145/276698.276876). *STOC*, 604–613, 1998.
+5. P. Indyk, R. Motwani. [Approximate nearest neighbors: Towards removing the curse of dimensionality](https://doi.org/10.1145/276698.276876). *STOC*, 604–613, 1998.
 6. H. Jégou, M. Douze, C. Schmid. [Product quantization for nearest neighbor search](https://doi.org/10.1109/TPAMI.2010.57). *IEEE TPAMI* 33(1), 117–128, 2011.
 7. Y. A. Malkov, D. A. Yashunin. [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://doi.org/10.1109/TPAMI.2018.2889473). *IEEE TPAMI* 42(4), 824–836, 2020. [Free version](https://arxiv.org/abs/1603.09320), first posted in 2016.
 8. S. J. Subramanya and others. [DiskANN: Fast accurate billion-point nearest neighbor search on a single node](https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html). *NeurIPS*, 2019.
@@ -147,7 +147,7 @@ This has not been done. The plan is written first so that the result cannot chan
 11. N. F. Liu and others. [Lost in the middle: How language models use long contexts](https://doi.org/10.1162/tacl_a_00638). *TACL* 12, 157–173, 2024. [Free version](https://arxiv.org/abs/2307.03172).
 12. O. Weller, D. Lawrie, B. Van Durme. [NevIR: Negation in neural information retrieval](https://doi.org/10.18653/v1/2024.eacl-long.139). *EACL*, 2274–2287, 2024. [Free version](https://arxiv.org/abs/2305.07614).
 13. V. Karpukhin and others. [Dense passage retrieval for open-domain question answering](https://doi.org/10.18653/v1/2020.emnlp-main.550). *EMNLP*, 6769–6781, 2020. [Free version](https://arxiv.org/abs/2004.04906).
-14. S. Robertson, H. Zaragoza. [The probabilistic relevance framework: BM25 and beyond](https://doi.org/10.1561/1500000019). *Foundations and Trends in Information Retrieval*, 2009.
+14. S. Robertson, H. Zaragoza. [The probabilistic relevance framework: BM25 and beyond](https://doi.org/10.1561/1500000019). *Foundations and Trends in Information Retrieval* 3(4), 333–389, 2009.
 15. N. Thakur and others. [BEIR: A heterogenous benchmark for zero-shot evaluation of information retrieval models](https://arxiv.org/abs/2104.08663). *NeurIPS Datasets and Benchmarks*, 2021.
 16. G. V. Cormack, C. L. A. Clarke, S. Buettcher. [Reciprocal rank fusion outperforms Condorcet and individual rank learning methods](https://doi.org/10.1145/1571941.1572114). *SIGIR*, 758–759, 2009.
 17. H. Steck, C. Ekanadham, N. Kallus. [Is cosine-similarity of embeddings really about similarity?](https://doi.org/10.1145/3589335.3651526) *Companion Proceedings of the ACM Web Conference*, 887–890, 2024. [Free version](https://arxiv.org/abs/2403.05440).
@@ -155,4 +155,4 @@ This has not been done. The plan is written first so that the result cannot chan
 19. J.-T. Huang and others. [Embedding-based retrieval in Facebook Search](https://doi.org/10.1145/3394486.3403305). *KDD*, 2553–2561, 2020. [Free version](https://arxiv.org/abs/2006.11632).
 20. A. Pal and others. [PinnerSage: Multi-modal user embedding framework for recommendations at Pinterest](https://doi.org/10.1145/3394486.3403280). *KDD*, 2311–2320, 2020. [Free version](https://arxiv.org/abs/2007.03634).
 
-Titles, authors and years were checked against Crossref, arXiv or the publisher. The claims come from the abstracts, not from a full reading of every paper.
+Titles, authors and years were checked against Crossref, arXiv or the publisher. The main claims were checked against the papers or their abstracts.

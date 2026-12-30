@@ -87,7 +87,7 @@ Edge cases such as tied scores and zero vectors are covered in [docs/requirement
 
 ## AI assistance
 
-Built with AI coding agents.
+Built with AI coding agents. The rules they follow are in [AGENTS.md](AGENTS.md).
 
 ## License
 

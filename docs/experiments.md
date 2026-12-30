@@ -1,6 +1,6 @@
 # The learning path
 
-Retrieval decides what an AI system gets to read before it answers, yet it often feels like a black box. [The website](https://tatu-labs.github.io/burrow/) opens it up in five steps. Each step teaches one idea, lets you try it, and shows where it is used. The examples run in the browser on the real engine. To start it on your computer, see the [quick start](../README.md#quick-start).
+Retrieval decides what an AI system gets to read before it answers, yet it often feels like a black box. [The website](https://tatu-labs.github.io/burrow/) opens it up in six steps. The first four each teach one idea, let you try it, and show where it is used. Then you build it yourself and take a quiz. The examples run in the browser on the real engine. To start it on your computer, see the [quick start](../README.md#quick-start).
 
 ## Step 1: Two arrows
 
@@ -48,6 +48,12 @@ The library is not an npm dependency, because installing it would add about 500 
 
 Choose one of the seven layers, or follow a search through them. Below are the measured cost of exact search, what an index gives up, and the architecture.
 
-## Step 5: Quiz
+## Step 5: Build it
+
+Write the dot product, the length, cosine similarity and the search, in JavaScript. Each check compares the answer with the real engine. When all four pass, the page searches the movies with your code.
+
+The code runs in a [web worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) in your browser, so an endless loop is stopped after two seconds. Nothing is sent anywhere, and your work is saved in the browser.
+
+## Step 6: Quiz
 
 Six questions about the path. In three of them you guess what the search finds, and the real engine gives the answer. At the end, the page links to the steps that explain what you missed.

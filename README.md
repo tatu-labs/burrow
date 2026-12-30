@@ -15,7 +15,7 @@ It is a place to learn, not a competitor to Pinecone, Qdrant or pgvector.
 
 ## Status
 
-Early development.
+First version: small on purpose, and tested.
 
 | Part | State |
 | --- | --- |
@@ -62,8 +62,6 @@ The examples work without a download, because their vectors are saved in the rep
 
 The library is not an npm dependency, because installing it would add about 500 MB, most of it for servers. The versions are fixed in [`playground/embed.ts`](playground/embed.ts).
 
-New to this? [What is a vector database?](docs/vector-databases.md) explains the ideas, with references to the research papers.
-
 ## Benchmark
 
 Exact search over synthetic vectors with 128 dimensions, K = 10. Each number is the median of five runs, with the lowest and highest run in brackets.
@@ -107,6 +105,8 @@ Then open http://localhost:5173.
 
 Blue layers find what is close. Orange layers keep data safe. Burrow leaves out the dashed ones on purpose, so the search stays small enough to read. Real products draw these lines in different places.
 
+New to this? [What is a vector database?](docs/vector-databases.md) explains the ideas, with references to the research papers.
+
 ### How Burrow is built
 
 <picture>
@@ -135,7 +135,8 @@ Edge cases such as tied scores and zero vectors are covered in [docs/requirement
 - [x] In-memory vector store with exact search
 - [x] One reproducible benchmark
 - [ ] An article explaining the implementation
-- [ ] MCP server, once the core is ready
+
+Next: an MCP server, so AI agents can search with Burrow.
 
 ## AI assistance
 

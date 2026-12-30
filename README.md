@@ -2,7 +2,10 @@
 
 **An interactive laboratory for AI retrieval engineering, by Tatu Labs.**
 
-![Two vectors, A and B, with an angle between them. Extending B makes it longer but leaves the angle unchanged. Direction is what cosine similarity compares.](docs/images/hero.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.gif">
+  <img src="docs/images/demo-light.gif" alt="The Burrow playground in use. First, search by meaning: I can't log in finds How to reset a forgotten password, although they share no words. Keep my email notifications on wrongly finds Turn off email notifications. Then a taste in movies is dragged from action to romance, and the ranking changes with it.">
+</picture>
 
 ## Why
 
@@ -23,6 +26,8 @@ Early development.
 | MCP server | Planned: [how it will work with LLM apps](docs/using-with-llms.md) |
 
 ## Experiment 01: Cosine similarity
+
+![Two vectors, A and B, with an angle between them. Extending B makes it longer but leaves the angle unchanged. Direction is what cosine similarity compares.](docs/images/hero.svg)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">

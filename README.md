@@ -22,7 +22,7 @@ This page starts simple on purpose, so anyone can jump in. Each section digs one
 | | |
 | --- | --- |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/play-dark.svg"><img src="docs/images/icons/play-light.svg" alt=""></picture> **Learn by doing:** drag, search, write code and test yourself. It matches sentences with no words in common, and it has a weak spot. | [Start](https://tatu-labs.github.io/burrow/) |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 120 automated tests. | [See the code](src/core) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/code-dark.svg"><img src="docs/images/icons/code-light.svg" alt=""></picture> **Look inside:** the search engine is written from scratch in TypeScript, with 123 automated tests. | [See the code](src/core) |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/chart-dark.svg"><img src="docs/images/icons/chart-light.svg" alt=""></picture> **Check the numbers:** a search over 100,000 synthetic vectors takes 214 ms, with the method and limits published. | [See the benchmark](docs/benchmark-methodology.md) |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/icons/see-dark.svg"><img src="docs/images/icons/see-light.svg" alt=""></picture>See it work

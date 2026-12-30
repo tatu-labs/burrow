@@ -31,60 +31,83 @@
       <a class="repo" href="https://github.com/tatu-labs/burrow">GitHub</a>
     </div>
     <main>
-      <div class="hero">
-        <header>
-          <h1>How does AI search find what you mean?</h1>
-          <p class="lead">Someone types <q id="hero-query"></q>. The search finds <q id="hero-best"></q>. They share no words.</p>
-          <p>Learn why in six short steps. It starts with two arrows, and ends with a search engine that you wrote.</p>
-          <div class="buttons">
-            <a class="button primary" href="./cosine.html">Start learning</a>
-            <a class="button" href="./meaning.html">Try the search</a>
+      <header>
+        <h1>How does AI find the right answer?</h1>
+        <p>Burrow is a hands-on lesson about AI search, built on a small search engine written from scratch in TypeScript. Try two questions to get the idea, or go straight to <a href="#deep-title">the engineering</a>.</p>
+      </header>
+
+      <section id="game" class="dig" aria-labelledby="asked-title">
+        <p class="note" id="round"></p>
+        <h2 id="asked-title">Someone asks: <q id="asked"></q></h2>
+        <div id="field" class="field-of-burrows"></div>
+        <div class="tatu-says">
+          <span class="spot"><img id="tatu" src="/tatu.svg" alt="" width="122" height="88" /></span>
+          <div class="answer">
+            <p id="says" role="status"></p>
+            <button type="button" id="next" class="primary" hidden></button>
           </div>
-        </header>
+        </div>
+      </section>
+
+      <section id="how" class="how" aria-labelledby="how-title" hidden>
+        <div>
+          <h2 id="how-title" tabindex="-1">It works like a map</h2>
+          <p>The AI doesn't compare words. It gives every sentence a place on a map. Sentences with a <strong>similar meaning</strong> are close together.</p>
+          <p>Your question gets a place too. The <strong>closest</strong> sentence is the result.</p>
+          <ol id="legend"></ol>
+          <button type="button" id="trick" class="primary">Now see it fail</button>
+        </div>
         <figure>
           <svg id="map" class="map" role="img"></svg>
-          <figcaption class="note">The center is the question. Each dot is a sentence, and closer means more similar. Dot 1 is the best match. The real engine made the scores.</figcaption>
+          <figcaption class="note">The orange dot is the question. Closer means more similar. These are real results from the search engine on this site.</figcaption>
         </figure>
-      </div>
+      </section>
 
-      <section aria-labelledby="path-title">
-        <h2 id="path-title">The path</h2>
-        <p>In each step you learn one idea, try it yourself, and see where it is used.</p>
-        <ol class="path">
-          <li>
-            <a href="./cosine.html">Two arrows</a>
-            <p>Drag two arrows and see what "similar" means to a computer.</p>
-            <p class="terms">vector, dot product, cosine similarity</p>
-          </li>
-          <li>
-            <a href="./search.html">Ranking</a>
-            <p>Set your taste in movies and watch the results move.</p>
-            <p class="terms">query, top K, exact search</p>
-          </li>
-          <li>
-            <a href="./meaning.html">Meaning</a>
-            <p>Search sentences by meaning, and catch it making a mistake.</p>
-            <p class="terms">embedding, dimensions, keyword search</p>
-          </li>
-          <li>
-            <a href="./inside.html">Inside a database</a>
-            <p>Open the seven layers, then see the cost and the architecture.</p>
-            <p class="terms">ANN index, recall, HNSW, durability</p>
-          </li>
-          <li>
-            <a href="./build.html">Build it</a>
-            <p>Write the search engine yourself, with checks that run as you go.</p>
-            <p class="terms">JavaScript, four functions</p>
-          </li>
-          <li>
-            <a href="./play.html">Quiz</a>
-            <p>Six questions about what you saw. The real engine marks half of them.</p>
-          </li>
-        </ol>
+      <section id="end" class="end" aria-labelledby="end-title" hidden>
+        <h2 id="end-title" tabindex="-1">Close doesn't mean correct</h2>
+        <p>"Keep them on" and "turn them off" are both about notifications, so they are neighbors on the map. The map knows the topic, but it can miss what you want.</p>
+        <p><strong>That's the big idea.</strong> Now you know what these names mean:</p>
+        <dl class="names">
+          <div><dt>Embedding</dt><dd>the place of a sentence on the map</dd></div>
+          <div><dt>Vector search</dt><dd>looking for the closest places</dd></div>
+          <div><dt>Vector database</dt><dd>where the map is kept, so it can be searched</dd></div>
+        </dl>
+        <a class="button primary" href="./cosine.html">See how the map works</a>
+      </section>
+
+      <section aria-labelledby="path-title" class="learn">
+        <h2 id="path-title">Learn it step by step</h2>
+        <p>Every step has one idea, something to try, and a real example. Stop when you have what you need, or keep digging.</p>
+        <div class="levels">
+          <div>
+            <h3>1. Understand it</h3>
+            <p class="note">For everyone</p>
+            <ol class="path">
+              <li><a href="./cosine.html">Two arrows</a><p>How a computer sees that two things are similar.</p></li>
+              <li><a href="./search.html">Ranking</a><p>How it picks the best movies for your taste.</p></li>
+              <li><a href="./meaning.html">Meaning</a><p>Search real sentences, and use your own.</p></li>
+            </ol>
+          </div>
+          <div>
+            <h3>2. Go deeper</h3>
+            <p class="note">If you like to know how things are built</p>
+            <ol class="path" start="4">
+              <li><a href="./inside.html">Inside a database</a><p>The seven layers around the search.</p></li>
+              <li><a href="./build.html">Build it</a><p>Write the search engine yourself, in JavaScript.</p></li>
+            </ol>
+          </div>
+          <div>
+            <h3>3. Check yourself</h3>
+            <p class="note">See what stayed with you</p>
+            <ol class="path" start="6">
+              <li><a href="./play.html">Quiz</a><p>Six questions about what you saw.</p></li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section class="deep" aria-labelledby="deep-title">
-        <h2 id="deep-title">Already know the basics?</h2>
+        <h2 id="deep-title">For engineers</h2>
         <ul>
           <li><a href="./inside.html#cost">What exact search costs</a>, measured up to 100,000 vectors</li>
           <li><a href="./inside.html#architecture">The architecture</a>, as a C4 drawing</li>

@@ -1,8 +1,8 @@
 # Using Burrow with an LLM app
 
-**The MCP server is planned and not built yet, so no LLM app, Claude included, can use Burrow today.** This page describes the plan.
+**The MCP server is planned and not built yet, so no LLM app can use Burrow today.** This page describes the plan.
 
-An LLM (large language model) writes answers, but it does not know your private documents. An LLM app, such as Claude Code, can search them first and give the model what it finds. MCP (Model Context Protocol) is a standard way for such an app to call outside tools.
+An LLM (large language model) writes answers, but it does not know your private documents. An LLM app can search them first and give the model what it finds. MCP (Model Context Protocol) is a standard way for such an app to call outside tools.
 
 ## The flow
 
@@ -52,13 +52,20 @@ The MCP server and its embedding code will sit outside `src/core`. The engine st
 
 The server is meant to work with LLM apps that support MCP. It has not been tested with any app, because it does not exist yet.
 
-As an example, this is how you would add it to Claude Code. The path is a placeholder:
+Many apps read a JSON file that lists their servers. The exact file and format depend on the app, so check its guide. This is a common shape, and the path is a placeholder:
 
-```sh
-claude mcp add --transport stdio burrow -- node /path/to/burrow-mcp-server.js
+```json
+{
+  "mcpServers": {
+    "burrow": {
+      "command": "node",
+      "args": ["/path/to/burrow-mcp-server.js"]
+    }
+  }
+}
 ```
 
-With `stdio`, the app starts the server as a program on your own computer. The part after `--` is the command that it runs. See the [Claude Code guide to MCP](https://code.claude.com/docs/en/mcp).
+The app starts the server as a program on your own computer, with that command, and talks to it over standard input and output. This is called the `stdio` transport. See the [MCP documentation](https://modelcontextprotocol.io).
 
 ## Limits
 

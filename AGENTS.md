@@ -10,6 +10,6 @@ Burrow is an interactive laboratory for AI retrieval engineering. It exists for 
 - Write tests first, from `docs/requirements.md`. Never weaken, skip or delete a test to make it pass.
 - Make every experiment reproducible. Never invent or estimate a benchmark number, and label synthetic vectors as synthetic.
 - Before proposing a commit, run `npm run typecheck`, `npm run build`, `npm run playground:build` and `npm test`, and report any failure.
-- Make small commits with Conventional Commit messages and no AI co-author lines. The README says that AI coding agents are used.
+- Make small commits with Conventional Commit messages and no AI co-author lines.
 - Ask before pushing.
 - Never commit secrets or employer data.

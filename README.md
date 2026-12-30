@@ -111,5 +111,3 @@ First version, built and tested. Data is kept in memory only. Next: an article a
 ## License
 
 [MIT](LICENSE)
-
-Built with AI coding agents. The rules they follow are in [AGENTS.md](AGENTS.md).

@@ -7,4 +7,3 @@ coverage/
 # Local editor and agent settings
 .vscode/
 .idea/
-.claude/settings.local.json

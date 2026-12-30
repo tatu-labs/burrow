@@ -26,12 +26,12 @@ Early development.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
-  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: draggable vectors A and B on a grid, 42.3 degrees apart. The cards for dot product, lengths and cosine similarity are waiting for their functions.">
+  <img src="docs/images/playground-light.png" alt="The cosine similarity experiment: a guided lesson above draggable vectors A and B on a grid, 42.3 degrees apart. The cards for dot product, lengths and cosine similarity are waiting for their functions.">
 </picture>
 
 *The page as it is today. The remaining values appear as the core functions are written.*
 
-Drag either vector and watch what changes. Turning a vector changes the angle; stretching it does not. Cosine similarity depends only on that angle, which is why it is widely used to compare text embeddings.
+Follow the six-step lesson, or drag either vector and watch what changes. Turning a vector changes the angle; stretching it does not. Cosine similarity depends only on that angle, which is why it is widely used to compare text embeddings.
 
 ## Quick start
 
